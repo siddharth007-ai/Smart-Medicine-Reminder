@@ -18,9 +18,9 @@
   --border: #2a3441;
   --text: #e6edf3;
   --muted: #9da7b3;
-  --accent: #3fd6a0;
-  --accent-ink: #062a1e;
-  --accent-soft: rgba(63, 214, 160, 0.12);
+  --accent: #4fb3ff;
+  --accent-ink: #04223a;
+  --accent-soft: rgba(79, 179, 255, 0.12);
   --warn: #f0b429;
   --warn-soft: rgba(240, 180, 41, 0.12);
   --danger: #ff6b6b;
@@ -36,9 +36,9 @@
   --border: #d6dde4;
   --text: #15202b;
   --muted: #56636f;
-  --accent: #0f8a62;
+  --accent: #0a66c2;
   --accent-ink: #ffffff;
-  --accent-soft: rgba(15, 138, 98, 0.1);
+  --accent-soft: rgba(10, 102, 194, 0.1);
   --warn: #a86b00;
   --warn-soft: rgba(168, 107, 0, 0.1);
   --danger: #c62828;
@@ -367,7 +367,7 @@ figure { margin: 0; }
 /* ---------- fixes: grid overflow on small screens, gallery uniformity, chip legibility ---------- */
 body { overflow-x: clip; }
 .hero-inner > *, .split > *, .sim > *, .card-grid > *, .media-grid > *, .status-board > * { min-width: 0; }
-.hero-media .label-chip { background: rgba(13, 17, 23, 0.85); color: #7ee2b8; backdrop-filter: blur(4px); }
+.hero-media .label-chip { background: rgba(13, 17, 23, 0.85); color: #9fd3ff; backdrop-filter: blur(4px); }
 #gallery-grid .media-card img { aspect-ratio: 3 / 4; }
 @media (max-width: 600px) {
   .site-header { padding: 0 14px; }
@@ -376,3 +376,14 @@ body { overflow-x: clip; }
   .shell { padding: 0 16px; }
   .journey > li { padding-left: 54px; }
 }
+
+/* ---------- Siddharth Pund edition: GitHub link, publisher card, repository link ---------- */
+a.icon-button { display: inline-flex; align-items: center; text-decoration: none; }
+.team-card-publisher { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.team-card .team-role {
+  display: block; width: fit-content; margin-top: 10px; padding: 3px 8px; border-radius: 5px;
+  font: 600 0.72rem var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--accent); background: var(--accent-soft);
+}
+.repo-link { margin: 0 0 12px; color: var(--muted); }
+@media (max-width: 370px) { .header-actions .header-github { display: none; } }
