@@ -7,7 +7,7 @@ desktop.ini
 ~$*
 
 # Arduino / PlatformIO build output
-build/
+firmware/**/build/
 .pio/
 
 # CAD and slicer backups

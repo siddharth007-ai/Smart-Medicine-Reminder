@@ -1,78 +1,51 @@
-# MedAlarm — Smart Medicine Reminder & Emergency Alert System
+# Smart Medicine Reminder — ESP32 + phone, no screen
 
-**Sanjivani University · Makerspace · FY B.Tech Mechanical Engineering**
+**Group No. 2 · Sanjivani University Makerspace · FY B.Tech Mechanical Engineering**
+Edition published by [Siddharth Pund](https://github.com/siddharth007-ai)
 
-A screen-free medicine reminder built on an **ESP32**. The device has no LCD or keypad: it creates its own Wi-Fi network and the medicine name, reminder time and alarm are controlled from any phone browser. A buzzer sounds when the dose is due, a physical button stops it, and an emergency button raises an alert. The enclosure was 3D-printed in PLA on a **Bambu Lab A1 mini**.
+🌐 **Website:** https://siddharth007-ai.github.io/Smart-Medicine-Reminder/
 
-**Project website:** https://siddharth007-ai.github.io/Smart-Medicine-Reminder/
+A small box that beeps when a dose is due and has an emergency button on the side. There is no display on the device. The ESP32 runs its own Wi-Fi hotspot, and the medicine name and daily reminder time are set from any phone browser at `192.168.4.1`. The enclosure was modelled in SOLIDWORKS and printed in PLA on a Bambu Lab A1 mini.
 
-![Enclosure printing on the Bambu Lab A1 mini](media/og-image.jpg)
+![Preview](media/og-image.jpg)
+
+## Where the project stands
+
+- ✅ Concept without a screen, parts and pin map
+- ✅ Enclosure modelled in SOLIDWORKS and printed on the A1 mini (98.66 g PLA, 1 h 38 m)
+- ✅ Wiring and soldering inside the enclosure
+- 🔄 Firmware and phone testing in progress, so no results are claimed yet
+
+## Quick start
+
+1. Open `firmware/medicine_alarm/medicine_alarm.ino` in the Arduino IDE (ESP32 board package, board *ESP32 Dev Module*) and upload it.
+2. On your phone, join the Wi-Fi network `MedicineAlarm` (default password `MedAlarm123`; change it in the code).
+3. Browse to `http://192.168.4.1`, press **Set device time**, then save the medicine name and reminder time.
+4. When it beeps, press the stop button on the box or **Stop buzzer** on the phone.
+
+## Wiring
+
+| ESP32 pin | Connected to |
+|---|---|
+| GPIO 25 | Buzzer + |
+| GPIO 26 | Stop button (other side to GND) |
+| GPIO 27 | Emergency button (other side to GND) |
+| GND | Buzzer −, both buttons |
+| USB | 5 V power and programming |
+
+## Folders
+
+| Folder | Contents |
+|---|---|
+| `firmware/` | Arduino sketch |
+| `cad/` | SOLIDWORKS parts and assembly, STEP, STL |
+| `docs/` | Overview, parts list, wiring, 3D printing, test plan |
+| `data/` | Blank test log |
+| `media/` | Photos, project video, preview image |
+| `assets/` | Website styles, scripts, three.js (MIT licence) for the 3D viewer |
 
 ## Team
 
-- **Group:** No. 2
-- **Members:** Siddharth Pund, Pranav Shelke, Vivek Jadhav, Harshad Pagar
-- **Project guide:** Dr. Kiran Wakchaure
-- **Repository and website published by:** Siddharth Pund ([@siddharth007-ai](https://github.com/siddharth007-ai))
+Siddharth Pund · Pranav Shelke · Vivek Jadhav · Harshad Pagar. Project guide: Dr. Kiran Wakchaure.
 
-## Status
-
-| Stage | Status |
-|---|---|
-| Screen-free, phone-controlled concept | Completed |
-| Firmware v1 (one daily reminder) | Written — still testing on the hardware |
-| Enclosure box and lid, Bambu Lab A1 mini | Printed |
-| Wiring and soldering into enclosure | Completed |
-| Testing | Still testing — no results published yet |
-
-## Hardware
-
-| Qty | Part | Connection |
-|---|---|---|
-| 1 | ESP32 DevKit V1 | USB 5 V |
-| 1 | Active buzzer (3.3 V, low current) | + → GPIO 25, − → GND |
-| 1 | Push button — stop | GPIO 26 ↔ GND (internal pull-up) |
-| 1 | Push button — emergency | GPIO 27 ↔ GND (internal pull-up) |
-| 1 | 3D-printed PLA enclosure + lid | — |
-
-## 3D model
-
-![SOLIDWORKS assembly of the MedAlarm enclosure with the lid open](cad/medalarm-enclosure-assembly.png)
-
-The enclosure was modelled in SOLIDWORKS 2026. Click an STL file on GitHub to rotate it in 3D in your browser.
-
-| Part | Size | Download |
-|---|---|---|
-| Enclosure box (Part1) | 100 × 100 × 103 mm, open top | [STL](cad/stl/Part1-enclosure-box.stl) |
-| Inner plate (Part2) | 97 × 97 × 3 mm, sits inside the box | [STL](cad/stl/Part2-inner-plate.stl) |
-| Lid (Part3) | 100 × 100 × 3 mm | [STL](cad/stl/Part3-lid.stl) |
-| Whole assembly (lid open) | 100 × 200 × 106 mm | [STL](cad/medalarm-enclosure-assembly.stl) · [STEP](cad/medalarm-enclosure-assembly.step) |
-
-The original SOLIDWORKS files are in [`cad/solidworks/`](cad/solidworks): open `assembly.SLDASM` with `Part1`–`Part3.SLDPRT` in the same folder.
-
-Printed on a **Bambu Lab A1 mini** (180 × 180 × 180 mm build volume, 0.4 mm nozzle, PLA). Full printer specifications are in [docs/3d-printing.md](docs/3d-printing.md) and on the project website.
-
-## Use
-
-1. Upload `firmware/medicine_alarm/medicine_alarm.ino` with the Arduino IDE (ESP32 board package, *ESP32 Dev Module*).
-2. On the phone, join Wi-Fi `MedicineAlarm` (password `MedAlarm123` — change it).
-3. Open `http://192.168.4.1`, set the device time, then save the medicine name and reminder time.
-4. When the buzzer sounds, press the stop button or *Stop buzzer* on the phone.
-
-## Repository
-
-```
-index.html                     project website (GitHub Pages)
-assets/                        site CSS, JS and icon
-firmware/medicine_alarm/       Arduino sketch for the ESP32
-docs/                          overview, bill of materials, wiring, 3D printing, testing
-cad/                           SOLIDWORKS model, STEP and STL files
-data/test-log-template.csv     blank test log
-media/photos, media/videos     real build photographs and the project video
-```
-
-## Limitations
-
-- One daily reminder; time is lost on power failure (DS3231 RTC planned).
-- The emergency alert is shown on the device's status page only — it does not send SMS or call anyone.
-- This is a reminder aid, not a medical device.
+> A reminder aid, not a medical device. Version 1 does not send SMS or call anyone when the emergency button is pressed.

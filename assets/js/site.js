@@ -1,292 +1,340 @@
-/* MedAlarm site: theme, navigation, lightbox, code block and firmware-logic simulator */
+/* Smart Medicine Reminder — Siddharth Pund's edition
+   Sidebar contents, theme, photo viewer, firmware tabs and the logic simulator. */
 (function () {
   "use strict";
 
-  /* ---------- theme ---------- */
-  const root = document.documentElement;
-  const themeButton = document.getElementById("theme-toggle");
+  const $ = function (selector, root) {
+    return (root || document).querySelector(selector);
+  };
+  const $$ = function (selector, root) {
+    return Array.from((root || document).querySelectorAll(selector));
+  };
 
-  function applyThemeLabel() {
-    const dark = root.getAttribute("data-theme") !== "light";
-    themeButton.textContent = dark ? "Light" : "Dark";
-    themeButton.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+  /* ---------- theme (light by default) ---------- */
+  const html = document.documentElement;
+  const themeButton = $("#theme");
+
+  function labelTheme() {
+    const dark = html.getAttribute("data-theme") === "dark";
+    themeButton.textContent = dark ? "Light mode" : "Dark mode";
+    $('meta[name="theme-color"]').setAttribute("content", dark ? "#14161b" : "#f7f4ee");
   }
 
   themeButton.addEventListener("click", function () {
-    const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
-    root.setAttribute("data-theme", next);
+    const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    html.setAttribute("data-theme", next);
     try {
-      localStorage.setItem("medalarm-theme", next);
+      localStorage.setItem("smr-theme", next);
     } catch (e) {}
-    applyThemeLabel();
+    labelTheme();
   });
-  applyThemeLabel();
+  labelTheme();
 
-  /* ---------- mobile menu ---------- */
-  const nav = document.getElementById("main-nav");
-  const menuButton = document.getElementById("menu-toggle");
+  /* ---------- sidebar drawer on small screens ---------- */
+  const sidebar = $("#sidebar");
+  const scrim = $("#scrim");
+  const openButton = $("#open-toc");
 
-  menuButton.addEventListener("click", function () {
-    const open = nav.classList.toggle("open");
-    menuButton.setAttribute("aria-expanded", String(open));
+  function setDrawer(open) {
+    sidebar.classList.toggle("open", open);
+    scrim.classList.toggle("open", open);
+    openButton.setAttribute("aria-expanded", String(open));
+  }
+
+  openButton.addEventListener("click", function () {
+    setDrawer(!sidebar.classList.contains("open"));
   });
-  nav.addEventListener("click", function (event) {
-    if (event.target.tagName === "A") {
-      nav.classList.remove("open");
-      menuButton.setAttribute("aria-expanded", "false");
-    }
+  scrim.addEventListener("click", function () {
+    setDrawer(false);
+  });
+  $$(".toc a, .sidebar .logo").forEach(function (link) {
+    link.addEventListener("click", function () {
+      setDrawer(false);
+    });
   });
 
-  /* ---------- scroll progress and active link ---------- */
-  const progressBar = document.getElementById("scroll-progress-bar");
-  const navLinks = Array.from(nav.querySelectorAll("a"));
-  const sections = navLinks
+  /* ---------- highlight the chapter being read ---------- */
+  const tocLinks = $$(".toc a");
+  const chapters = tocLinks
     .map(function (link) {
-      return document.querySelector(link.getAttribute("href"));
+      return document.getElementById(link.getAttribute("href").slice(1));
     })
     .filter(Boolean);
 
-  function onScroll() {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    progressBar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
-
-    let current = null;
-    sections.forEach(function (section) {
-      if (section.getBoundingClientRect().top < 140) {
-        current = section.id;
+  function markCurrent() {
+    let current = chapters[0];
+    chapters.forEach(function (chapter) {
+      if (chapter.getBoundingClientRect().top < window.innerHeight * 0.35) {
+        current = chapter;
       }
     });
-    navLinks.forEach(function (link) {
-      link.classList.toggle("active", link.getAttribute("href") === "#" + current);
+    tocLinks.forEach(function (link) {
+      link.classList.toggle("current", link.getAttribute("href") === "#" + current.id);
     });
   }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  window.addEventListener("scroll", markCurrent, { passive: true });
+  markCurrent();
 
-  /* ---------- lightbox ---------- */
-  const lightbox = document.getElementById("lightbox");
-  const lightboxImage = lightbox.querySelector("img");
-  const lightboxCaption = lightbox.querySelector("figcaption");
-  const seen = new Set();
-  const slides = [];
+  /* ---------- photo viewer ---------- */
+  const lb = $("#lb");
+  const lbImg = $("img", lb);
+  const lbCap = $("figcaption", lb);
+  const photos = [];
 
-  document.querySelectorAll("[data-lightbox]").forEach(function (button) {
-    const src = button.getAttribute("data-lightbox");
-    if (!seen.has(src)) {
-      seen.add(src);
-      slides.push({ src: src, caption: button.getAttribute("data-caption") || "" });
+  $$("[data-zoom]").forEach(function (button) {
+    const src = button.getAttribute("data-zoom");
+    if (!photos.some(function (p) { return p.src === src; })) {
+      photos.push({ src: src, caption: button.getAttribute("data-caption") || "" });
     }
     button.addEventListener("click", function () {
-      openLightbox(slides.findIndex(function (s) { return s.src === src; }), button);
+      openPhoto(photos.findIndex(function (p) { return p.src === src; }), button);
     });
   });
 
-  let slideIndex = 0;
-  let returnFocus = null;
+  let photoIndex = 0;
+  let opener = null;
 
-  function showSlide(i) {
-    slideIndex = (i + slides.length) % slides.length;
-    lightboxImage.src = slides[slideIndex].src;
-    lightboxImage.alt = slides[slideIndex].caption;
-    lightboxCaption.textContent = slides[slideIndex].caption + "  (" + (slideIndex + 1) + " / " + slides.length + ")";
+  function showPhoto(i) {
+    photoIndex = (i + photos.length) % photos.length;
+    lbImg.src = photos[photoIndex].src;
+    lbImg.alt = photos[photoIndex].caption;
+    lbCap.textContent = photos[photoIndex].caption + " (" + (photoIndex + 1) + " of " + photos.length + ")";
   }
 
-  function openLightbox(i, opener) {
-    returnFocus = opener;
-    showSlide(i);
-    lightbox.classList.add("open");
-    lightbox.querySelector(".lb-close").focus();
+  function openPhoto(i, button) {
+    opener = button;
+    showPhoto(i);
+    lb.classList.add("open");
+    $(".lb-x", lb).focus();
   }
 
-  function closeLightbox() {
-    lightbox.classList.remove("open");
-    if (returnFocus) {
-      returnFocus.focus();
+  function closePhoto() {
+    lb.classList.remove("open");
+    if (opener) {
+      opener.focus();
     }
   }
 
-  lightbox.querySelector(".lb-close").addEventListener("click", closeLightbox);
-  lightbox.querySelector(".lb-prev").addEventListener("click", function () { showSlide(slideIndex - 1); });
-  lightbox.querySelector(".lb-next").addEventListener("click", function () { showSlide(slideIndex + 1); });
-  lightbox.addEventListener("click", function (event) {
-    if (event.target === lightbox) {
-      closeLightbox();
+  $(".lb-x", lb).addEventListener("click", closePhoto);
+  $(".lb-l", lb).addEventListener("click", function () { showPhoto(photoIndex - 1); });
+  $(".lb-r", lb).addEventListener("click", function () { showPhoto(photoIndex + 1); });
+  lb.addEventListener("click", function (event) {
+    if (event.target === lb) {
+      closePhoto();
     }
   });
   document.addEventListener("keydown", function (event) {
-    if (!lightbox.classList.contains("open")) {
+    if (!lb.classList.contains("open")) {
       return;
     }
     if (event.key === "Escape") {
-      closeLightbox();
+      closePhoto();
     } else if (event.key === "ArrowLeft") {
-      showSlide(slideIndex - 1);
+      showPhoto(photoIndex - 1);
     } else if (event.key === "ArrowRight") {
-      showSlide(slideIndex + 1);
+      showPhoto(photoIndex + 1);
     }
   });
 
-  /* ---------- code block ---------- */
-  const codeBlock = document.getElementById("code-block");
-  const expandButton = document.getElementById("code-expand");
-  const copyButton = document.getElementById("code-copy");
+  /* ---------- firmware tabs ---------- */
+  const tabs = $$('[role="tab"]');
 
-  expandButton.addEventListener("click", function () {
-    const collapsed = codeBlock.classList.toggle("collapsed");
-    expandButton.textContent = collapsed ? "Expand" : "Collapse";
+  function selectTab(tab) {
+    tabs.forEach(function (t) {
+      const selected = t === tab;
+      t.setAttribute("aria-selected", String(selected));
+      t.tabIndex = selected ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !selected;
+    });
+  }
+
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener("click", function () { selectTab(tab); });
+    tab.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+        const step = event.key === "ArrowRight" ? 1 : -1;
+        const next = tabs[(i + step + tabs.length) % tabs.length];
+        selectTab(next);
+        next.focus();
+      }
+    });
+  });
+
+  const codeBox = $("#code-box");
+  const moreButton = $("#code-more");
+  const copyButton = $("#code-copy");
+
+  moreButton.addEventListener("click", function () {
+    const open = codeBox.classList.toggle("open");
+    moreButton.textContent = open ? "Show less" : "Show all";
   });
   copyButton.addEventListener("click", function () {
-    const source = document.getElementById("code-text").textContent;
-    navigator.clipboard.writeText(source).then(
+    navigator.clipboard.writeText($("#code-src").textContent).then(
       function () { copyButton.textContent = "Copied"; },
       function () { copyButton.textContent = "Copy failed"; }
     );
     setTimeout(function () { copyButton.textContent = "Copy"; }, 1800);
   });
 
-  /* ---------- simulator: mirrors loop() in medicine_alarm.ino ---------- */
-  const el = function (id) { return document.getElementById(id); };
-  const sim = {};
+  /* ---------- simulator: same rules as loop() in medicine_alarm.ino ---------- */
+  const state = {};
+  let speed = 10;
 
-  function resetSim() {
-    sim.clockSet = false;
-    sim.seconds = 0;              // seconds since midnight of the simulated day
-    sim.day = 0;
-    sim.medicine = "Medicine";
-    sim.alarmHour = 9;
-    sim.alarmMinute = 0;
-    sim.alarmActive = false;
-    sim.emergency = false;
-    sim.lastTriggeredDay = -1;
-    log("Simulation reset. Device clock not set.");
-    render();
-  }
-
-  function pad(n) {
+  const two = function (n) {
     return String(n).padStart(2, "0");
+  };
+
+  function say(message) {
+    const log = $("#sim-log");
+    const line = document.createElement("div");
+    line.textContent = "> " + message;
+    log.prepend(line);
+    while (log.children.length > 4) {
+      log.lastChild.remove();
+    }
   }
 
-  function log(message) {
-    el("sim-log").textContent = message;
+  function reset() {
+    state.clockSet = false;
+    state.seconds = 0;
+    state.day = 0;
+    state.medicine = "Medicine";
+    state.hour = 9;
+    state.minute = 0;
+    state.ringing = false;
+    state.alert = false;
+    state.lastDay = -1;
+    $("#sim-log").textContent = "";
+    say("Box powered on. Clock not set yet: send the phone's time first.");
+    draw();
   }
 
-  function render() {
-    const h = Math.floor(sim.seconds / 3600);
-    const m = Math.floor((sim.seconds % 3600) / 60);
-    const s = Math.floor(sim.seconds % 60);
-    const clockText = sim.clockSet ? pad(h) + ":" + pad(m) + ":" + pad(s) : "--:--:--";
-    el("device-clock").textContent = clockText;
-    el("phone-clock").textContent = sim.clockSet ? pad(h) + ":" + pad(m) : "--:--";
-
-    const beepOn = sim.alarmActive && Math.floor(performance.now() / 400) % 2 === 0;
-    el("buzzer-led").classList.toggle("on", beepOn);
-    el("alert-led").classList.toggle("alert", sim.emergency);
-    el("device-panel").classList.toggle("buzzing", sim.alarmActive);
-
-    el("device-status").textContent =
-      "Medicine: " + sim.medicine +
-      "\nReminder: " + sim.alarmHour + ":" + pad(sim.alarmMinute) +
-      "\nClock set: " + (sim.clockSet ? "Yes" : "No") +
-      "\nAlarm active: " + (sim.alarmActive ? "Yes" : "No") +
-      "\nEmergency alert: " + (sim.emergency ? "YES" : "No");
+  function draw() {
+    const h = Math.floor(state.seconds / 3600);
+    const m = Math.floor((state.seconds % 3600) / 60);
+    const s = Math.floor(state.seconds % 60);
+    $("#dev-clock").textContent = state.clockSet ? two(h) + ":" + two(m) + ":" + two(s) : "--:--:--";
+    $("#dev-clock").classList.toggle("ringing", state.ringing);
+    $("#ph-clock").textContent = state.clockSet ? two(h) + ":" + two(m) : "--:--";
+    $("#box-art").classList.toggle("ringing", state.ringing);
+    $("#sos-led").classList.toggle("on", state.alert);
+    $("#kv-med").textContent = state.medicine;
+    $("#kv-rem").textContent = two(state.hour) + ":" + two(state.minute);
+    $("#kv-clock").textContent = state.clockSet ? "Yes" : "No";
+    $("#kv-alarm").textContent = state.ringing ? "RINGING" : "Off";
+    $("#kv-sos").textContent = state.alert ? "YES" : "No";
   }
 
-  /* optional beep through Web Audio */
-  let audioContext = null;
-  let lastBeepState = false;
+  let audio = null;
+  let lastBeep = false;
 
   function beep(on) {
-    if (!el("sim-sound").checked) {
+    if (!$("#sim-beep").checked) {
+      lastBeep = on;
       return;
     }
-    if (!audioContext) {
-      audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    if (!audio) {
+      audio = new (window.AudioContext || window.webkitAudioContext)();
     }
-    if (on && !lastBeepState) {
-      const osc = audioContext.createOscillator();
-      const gain = audioContext.createGain();
-      osc.frequency.value = 2300;
-      gain.gain.value = 0.05;
-      osc.connect(gain).connect(audioContext.destination);
+    if (on && !lastBeep) {
+      const osc = audio.createOscillator();
+      const gain = audio.createGain();
+      osc.frequency.value = 2400;
+      gain.gain.value = 0.04;
+      osc.connect(gain).connect(audio.destination);
       osc.start();
-      osc.stop(audioContext.currentTime + 0.35);
+      osc.stop(audio.currentTime + 0.35);
     }
-    lastBeepState = on;
+    lastBeep = on;
   }
 
-  let lastTick = performance.now();
+  let last = performance.now();
 
-  function tick(now) {
-    const dt = (now - lastTick) / 1000;
-    lastTick = now;
-
-    if (sim.clockSet) {
-      sim.seconds += dt * Number(el("sim-speed").value);
-      if (sim.seconds >= 86400) {
-        sim.seconds -= 86400;
-        sim.day += 1;
+  function frame(now) {
+    const dt = (now - last) / 1000;
+    last = now;
+    if (state.clockSet) {
+      state.seconds += dt * speed;
+      if (state.seconds >= 86400) {
+        state.seconds -= 86400;
+        state.day += 1;
       }
-      const h = Math.floor(sim.seconds / 3600);
-      const m = Math.floor((sim.seconds % 3600) / 60);
-      if (h === sim.alarmHour && m === sim.alarmMinute && sim.day !== sim.lastTriggeredDay) {
-        sim.alarmActive = true;
-        sim.lastTriggeredDay = sim.day;
-        log("Reminder time reached: buzzer on. Take " + sim.medicine + ".");
+      const h = Math.floor(state.seconds / 3600);
+      const m = Math.floor((state.seconds % 3600) / 60);
+      if (h === state.hour && m === state.minute && state.day !== state.lastDay) {
+        state.ringing = true;
+        state.lastDay = state.day;
+        say("It's " + two(h) + ":" + two(m) + ". Buzzer on: time for " + state.medicine + ".");
       }
     }
-    beep(sim.alarmActive && Math.floor(performance.now() / 400) % 2 === 0);
-    render();
-    requestAnimationFrame(tick);
+    beep(state.ringing && Math.floor(now / 400) % 2 === 0);
+    draw();
+    requestAnimationFrame(frame);
   }
 
-  el("sim-settime").addEventListener("click", function () {
-    const value = el("sim-now").value;
-    if (!/^\d{2}:\d{2}$/.test(value)) {
-      log("400 Invalid date and time");
+  function readTime(input) {
+    const match = /^(\d{2}):(\d{2})$/.exec(input.value);
+    if (!match) {
+      return null;
+    }
+    return [Number(match[1]), Number(match[2])];
+  }
+
+  $("#ph-settime").addEventListener("click", function () {
+    const t = readTime($("#ph-now"));
+    if (!t) {
+      say("/settime rejected: invalid time.");
       return;
     }
-    const parts = value.split(":").map(Number);
-    sim.seconds = parts[0] * 3600 + parts[1] * 60;
-    sim.clockSet = true;
-    log("/settime → device clock set to " + value + ".");
+    state.seconds = t[0] * 3600 + t[1] * 60;
+    state.clockSet = true;
+    say("/settime: box clock set to " + two(t[0]) + ":" + two(t[1]) + ".");
   });
 
-  el("sim-save").addEventListener("click", function () {
-    const name = el("sim-med").value.trim();
-    const value = el("sim-alarm").value;
-    if (!name || !/^\d{2}:\d{2}$/.test(value)) {
-      log("400 Invalid reminder settings");
+  $("#ph-save").addEventListener("click", function () {
+    const t = readTime($("#ph-time"));
+    const name = $("#ph-med").value.trim();
+    if (!t || !name) {
+      say("/save rejected: invalid reminder settings.");
       return;
     }
-    const parts = value.split(":").map(Number);
-    sim.medicine = name.slice(0, 40);
-    sim.alarmHour = parts[0];
-    sim.alarmMinute = parts[1];
-    sim.lastTriggeredDay = -1;
-    log("/save → reminder for " + sim.medicine + " at " + value + ".");
+    state.medicine = name.slice(0, 40);
+    state.hour = t[0];
+    state.minute = t[1];
+    state.lastDay = -1;
+    say("/save: " + state.medicine + " every day at " + two(t[0]) + ":" + two(t[1]) + ".");
   });
 
   function stop(source) {
-    sim.alarmActive = false;
-    log(source + " → buzzer stopped.");
+    state.ringing = false;
+    say(source + ": buzzer stopped.");
   }
 
-  el("sim-stop").addEventListener("click", function () { stop("/stop (phone)"); });
-  el("hw-stop").addEventListener("click", function () { stop("Stop button GPIO 26"); });
-  el("sim-emergency").addEventListener("click", function () {
-    sim.emergency = true;
-    log("/emergency → alert registered on the device. No SMS or call is sent.");
+  $("#ph-stop").addEventListener("click", function () { stop("/stop from the phone"); });
+  $("#hw-stop").addEventListener("click", function () { stop("Stop button (GPIO 26)"); });
+  $("#ph-sos").addEventListener("click", function () {
+    state.alert = true;
+    say("/emergency: alert flag raised. No SMS or call is sent in version 1.");
   });
-  el("hw-emergency").addEventListener("click", function () {
-    sim.emergency = true;
-    log("Emergency button GPIO 27 → alert flag set.");
+  $("#hw-sos").addEventListener("click", function () {
+    state.alert = true;
+    say("Emergency button (GPIO 27): alert flag raised.");
   });
-  el("sim-clear").addEventListener("click", function () {
-    sim.emergency = false;
-    log("/clear → emergency flag cleared.");
+  $("#ph-clear").addEventListener("click", function () {
+    state.alert = false;
+    say("/clear: alert flag cleared.");
   });
-  el("sim-reset").addEventListener("click", resetSim);
+  $("#sim-reset").addEventListener("click", reset);
 
-  resetSim();
-  requestAnimationFrame(tick);
+  $$(".seg button").forEach(function (button) {
+    button.addEventListener("click", function () {
+      speed = Number(button.getAttribute("data-speed"));
+      $$(".seg button").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b === button));
+      });
+    });
+  });
+
+  reset();
+  requestAnimationFrame(frame);
 })();
