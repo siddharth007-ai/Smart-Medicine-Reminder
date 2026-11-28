@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f4ee">
   <title>Smart Medicine Reminder · ESP32 + phone, no screen | Group No. 2 · Siddharth Pund</title>
-  <meta name="description" content="Group No. 2, Sanjivani University Makerspace: a screen-free ESP32 medicine reminder and emergency alert box, set up from a phone browser over the device's own Wi-Fi. Enclosure modelled in SOLIDWORKS and printed on a Bambu Lab A1 mini.">
+  <meta name="description" content="Group No. 2, Sanjivani University Makerspace: a screen-free ESP32 medicine reminder and emergency alert box, set up from a phone browser over its own Wi-Fi. Enclosure modelled in SOLIDWORKS and printed on a Bambu Lab A1 mini.">
+  <link rel="canonical" href="https://siddharth007-ai.github.io/Smart-Medicine-Reminder/">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://siddharth007-ai.github.io/Smart-Medicine-Reminder/">
-  <meta property="og:title" content="Smart Medicine Reminder — ESP32 + phone, no screen">
-  <meta property="og:description" content="A screen-free ESP32 medicine reminder and emergency alert box, set up from any phone browser. Group No. 2, Sanjivani University Makerspace.">
+  <meta property="og:title" content="Smart Medicine Reminder · ESP32 + phone, no screen | Group No. 2 · Siddharth Pund">
+  <meta property="og:description" content="Group No. 2, Sanjivani University Makerspace: a screen-free ESP32 medicine reminder and emergency alert box, set up from a phone browser over its own Wi-Fi. Enclosure modelled in SOLIDWORKS and printed on a Bambu Lab A1 mini.">
   <meta property="og:image" content="https://siddharth007-ai.github.io/Smart-Medicine-Reminder/media/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <script>
@@ -22,856 +23,181 @@
     } catch (e) {}
   </script>
   <link rel="stylesheet" href="./assets/css/site.css">
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "./assets/vendor/three/build/three.module.min.js",
-        "three/addons/": "./assets/vendor/three/addons/"
-      }
-    }
-  </script>
   <script defer src="./assets/js/site.js"></script>
-  <script type="module" src="./assets/js/viewer.js"></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
-
-  <div class="topbar">
-    <a class="logo" href="#cover"><span class="logo-mark" aria-hidden="true">Rx</span><b>Smart Medicine Reminder</b></a>
-    <button class="pill-button" id="open-toc" type="button" aria-controls="sidebar" aria-expanded="false" style="flex:0">Contents</button>
-  </div>
-  <div class="scrim" id="scrim"></div>
-
-  <aside class="sidebar" id="sidebar" aria-label="Contents">
-    <a class="logo" href="#cover">
-      <span class="logo-mark" aria-hidden="true">Rx</span>
-      <span><b>Smart Medicine Reminder</b><small>Group No. 2 · Sanjivani University</small></span>
-    </a>
-    <nav class="toc" aria-label="Chapters">
-      <p class="toc-title">Contents</p>
-      <a href="#cover"><span>00</span>Overview</a>
-      <a href="#why"><span>01</span>Why we built it</a>
-      <a href="#glance"><span>02</span>System at a glance</a>
-      <a href="#parts"><span>03</span>Parts list</a>
-      <a href="#circuit"><span>04</span>Circuit</a>
-      <a href="#enclosure"><span>05</span>Enclosure design</a>
-      <a href="#fabrication"><span>06</span>Printing on the A1 mini</a>
-      <a href="#log"><span>07</span>Build log</a>
-      <a href="#code"><span>08</span>Firmware</a>
-      <a href="#try"><span>09</span>Try it</a>
-      <a href="#validation"><span>10</span>Validation</a>
-      <a href="#safety"><span>11</span>Safety notes</a>
-      <a href="#media"><span>12</span>Media</a>
-      <a href="#team"><span>13</span>Team</a>
-    </nav>
-    <div class="sidebar-foot">
-      <div class="side-actions">
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-mark" aria-hidden="true">Rx</span>
+        <span><b>Smart Medicine Reminder</b><small>Group No. 2 · Sanjivani University</small></span>
+      </a>
+      <nav class="menu" aria-label="Pages">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="design.html">Design</a>
+        <a href="build.html">Build</a>
+        <a href="code.html">Code</a>
+        <a href="testing.html">Testing</a>
+        <a href="team.html">Team</a>
+      </nav>
+      <div class="mast-actions">
         <button class="pill-button" id="theme" type="button">Dark mode</button>
-        <a class="pill-button" href="https://github.com/siddharth007-ai/Smart-Medicine-Reminder">GitHub</a>
+        <a class="pill-button gh" href="https://github.com/siddharth007-ai/Smart-Medicine-Reminder">GitHub</a>
       </div>
-      <span>Edition published by <a href="https://github.com/siddharth007-ai">Siddharth Pund</a></span>
     </div>
-  </aside>
+  </header>
 
-  <div class="page" id="content">
-
-    <!-- 00 OVERVIEW -->
-    <header class="cover" id="cover">
+  <main id="content">
+    <section class="home-hero">
       <div class="wrap">
-        <div class="cover-grid">
-          <div>
-            <p class="kicker">Group No. 2 · Makerspace project · FY B.Tech Mechanical</p>
-            <h1>Smart Medicine <em>Reminder</em></h1>
-            <p class="subtitle">A small box that beeps when it is time for a dose, with an emergency button on the side. It has no screen: you set it up from your own phone, which connects straight to the box over its built-in Wi-Fi.</p>
-            <div class="cta-row">
-              <a class="btn btn-solid" href="#try">Try the simulator</a>
-              <a class="btn" href="#enclosure">Rotate the 3D model</a>
-              <a class="btn" href="#code">Read the code</a>
-            </div>
-          </div>
-          <aside class="rx-label" aria-label="Project summary">
-            <div class="rx-top"><b>Rx</b><span>Project card · Group No. 2</span></div>
-            <dl>
-              <dt>Device</dt><dd>ESP32 DevKit V1, buzzer, two buttons</dd>
-              <dt>Set-up</dt><dd>Any phone browser → <code>192.168.4.1</code></dd>
-              <dt>Screen</dt><dd>None (the phone is the screen)</dd>
-              <dt>Enclosure</dt><dd>SOLIDWORKS model, PLA print on a Bambu Lab A1 mini</dd>
-              <dt>Status</dt><dd><span class="status-chip chip-ok">Built</span> <span class="status-chip chip-wait">Testing in progress</span></dd>
-              <dt>Guide</dt><dd>Dr. Kiran Wakchaure</dd>
-              <dt>Team</dt><dd>Siddharth Pund, Pranav Shelke, Vivek Jadhav, Harshad Pagar</dd>
-            </dl>
-            <div class="rx-barcode" aria-hidden="true"></div>
-          </aside>
+        <p class="kicker">Group No. 2 · Sanjivani University Makerspace · FY B.Tech Mechanical</p>
+        <h1>Smart Medicine <em>Reminder</em></h1>
+        <p class="lead">A screen-free box that beeps when a dose is due and has an emergency button. You set it up from your own phone, which connects straight to the box's built-in Wi-Fi.</p>
+        <div class="cta-row">
+          <a class="btn btn-solid" href="design.html">Explore the design</a>
+          <a class="btn" href="build.html">See how we built it</a>
+          <a class="btn" href="code.html#try">Try the simulator</a>
         </div>
-        <figure class="cover-video">
-          <video src="media/videos/medalarm-project-video.mp4" poster="media/posters/medalarm-project-video.jpg" controls muted playsinline preload="metadata" aria-label="Project video: slicing the enclosure in Bambu Studio with our mentor, printing it on the Bambu Lab A1 mini, and the finished box with its lid"></video>
-          <figcaption class="caption">Our project video (21 s): slicing with our mentor, printing on the A1 mini, and the finished box.</figcaption>
-        </figure>
-      </div>
-    </header>
-
-    <main>
-    <!-- 01 WHY -->
-    <section class="chapter" id="why" aria-labelledby="why-h">
-      <div class="wrap">
-        <div class="chapter-head"><p class="kicker">Chapter 01</p><h2 id="why-h">Why we built it</h2><div class="rule"></div></div>
-        <p class="intro">People who take several tablets a day, especially older people, often miss a dose or take it late. A phone notification is easy to swipe away. A box that sits beside the medicine and keeps beeping until someone presses a button is much harder to ignore.</p>
-        <div class="numbers">
-          <div class="number"><b>0</b><span>screens on the box</span></div>
-          <div class="number"><b>3</b><span>ESP32 pins used</span></div>
-          <div class="number"><b>98.66 g</b><span>PLA in the enclosure</span></div>
-          <div class="number"><b>1 h 38 m</b><span>to print on the A1 mini</span></div>
-        </div>
-        <p>Our first idea put a small display on the box. We dropped it: a display and keypad make the device bigger and fiddly to use, and everyone already carries a phone with a far better screen. So the ESP32 creates its own Wi-Fi hotspot and serves a tiny web page. No app, no router and no internet connection are needed.</p>
-        <div class="options">
-          <article class="option chosen">
-            <span class="badge">Our choice</span>
-            <h3>Option A · ESP32 only</h3>
-            <p class="sub">The phone connects to the box's own Wi-Fi</p>
-            <ul class="ticks">
-              <li class="y">Set the reminder from the phone</li>
-              <li class="y">Silence the buzzer from the phone</li>
-              <li class="y">Works with no internet at all</li>
-              <li class="y">One board, no SIM card, lowest cost</li>
-              <li class="n">Cannot send an SMS or make a call</li>
-            </ul>
-          </article>
-          <article class="option">
-            <h3>Option B · ESP32 + GSM</h3>
-            <p class="sub">Adds a SIM800L mobile-network module</p>
-            <ul class="ticks">
-              <li class="y">Everything in option A</li>
-              <li class="y">SMS alerts to family</li>
-              <li class="y">Emergency calls, with SIM and coverage</li>
-              <li class="n">Needs a SIM and a supply that handles about 2 A peaks</li>
-              <li class="n">More parts, more cost, more to go wrong</li>
-            </ul>
-          </article>
-        </div>
-        <p class="pull"><small>Our test question</small>Can a box with no screen, set up only from a phone browser, beep reliably at the set time and stop, or raise an alert, with a single button press?</p>
+        <p class="home-meta"><span><b>Team</b> Siddharth Pund, Pranav Shelke, Vivek Jadhav, Harshad Pagar</span><span><b>Guide</b> Dr. Kiran Wakchaure</span></p>
       </div>
     </section>
 
-    <!-- 02 GLANCE -->
-    <section class="chapter" id="glance" aria-labelledby="glance-h">
-      <div class="wrap">
-        <div class="chapter-head"><p class="kicker">Chapter 02</p><h2 id="glance-h">System at a glance</h2><div class="rule"></div></div>
-        <p class="intro">Switch the box on and it starts a hotspot named <code>MedicineAlarm</code>. Join it from your phone and open <code>http://192.168.4.1</code>. There you send the phone's current time to the box, then type the medicine name and the daily reminder time. The ESP32 compares its clock with the reminder in every loop and pulses the buzzer when they match.</p>
-        <figure class="panel">
-          <div class="panel-scroll" tabindex="0" role="region" aria-label="System diagram, scroll sideways on small screens"><svg viewBox="0 0 900 270" role="img" aria-labelledby="fl-t fl-d">
-  <title id="fl-t">System at a glance</title>
-  <desc id="fl-d">The phone joins the ESP32's own Wi-Fi access point and opens 192.168.4.1. The ESP32 drives the buzzer on GPIO 25 and reads the stop button on GPIO 26 and the emergency button on GPIO 27. It runs from USB 5 V. A GSM module for SMS alerts is a possible future addition.</desc>
-  <defs>
-    <marker id="fa" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="svg-arrow"></path></marker>
-  </defs>
-  <rect x="10" y="70" width="170" height="100" rx="18" class="svg-node"></rect>
-  <rect x="78" y="86" width="34" height="56" rx="7" fill="none" stroke="currentColor" class="svg-flow"></rect>
-  <text x="95" y="160" text-anchor="middle" class="svg-h">Your phone</text>
-  <path d="M184 120 H254" class="svg-wifi"></path>
-  <rect x="258" y="96" width="150" height="48" rx="24" class="svg-node"></rect>
-  <text x="333" y="117" text-anchor="middle" class="svg-n">Wi-Fi hotspot</text>
-  <text x="333" y="134" text-anchor="middle" class="svg-t">192.168.4.1</text>
-  <path d="M410 120 H452" class="svg-flow" marker-end="url(#fa)"></path>
-  <rect x="456" y="60" width="190" height="120" rx="18" class="svg-node-main"></rect>
-  <text x="551" y="98" text-anchor="middle" class="svg-h">ESP32</text>
-  <text x="551" y="120" text-anchor="middle" class="svg-t">web page · clock</text>
-  <text x="551" y="138" text-anchor="middle" class="svg-t">schedule · buttons</text>
-  <rect x="486" y="208" width="130" height="40" rx="20" class="svg-node"></rect>
-  <text x="551" y="233" text-anchor="middle" class="svg-n">USB 5 V</text>
-  <path d="M551 206 V184" class="svg-flow" marker-end="url(#fa)"></path>
-  <rect x="700" y="20" width="190" height="56" rx="28" class="svg-node-red"></rect>
-  <text x="795" y="45" text-anchor="middle" class="svg-h">Buzzer</text>
-  <text x="795" y="63" text-anchor="middle" class="svg-m">GPIO 25</text>
-  <rect x="700" y="94" width="190" height="56" rx="28" class="svg-node"></rect>
-  <text x="795" y="119" text-anchor="middle" class="svg-h">Stop button</text>
-  <text x="795" y="137" text-anchor="middle" class="svg-n">GPIO 26</text>
-  <rect x="700" y="168" width="190" height="56" rx="28" class="svg-node"></rect>
-  <text x="795" y="193" text-anchor="middle" class="svg-h">Emergency button</text>
-  <text x="795" y="211" text-anchor="middle" class="svg-n">GPIO 27</text>
-  <path d="M648 100 C672 100 672 48 696 48" class="svg-flow-red" marker-end="url(#fa)"></path>
-  <path d="M696 122 H648" class="svg-flow" marker-end="url(#fa)"></path>
-  <path d="M696 196 C672 196 672 146 648 146" class="svg-flow" marker-end="url(#fa)"></path>
-  <rect x="10" y="208" width="300" height="44" rx="22" class="svg-node-dash"></rect>
-  <text x="160" y="235" text-anchor="middle" class="svg-t">Later, maybe: GSM module for SMS alerts</text>
-</svg></div>
-          <figcaption class="caption">Arrows show which way the signals go. The GSM block is only an idea for later and is not built.</figcaption>
-        </figure>
-        <div class="note red">
-          <h3>A reminder, not a medical device</h3>
-          <p>The box helps people remember a dose. It does not dispense or check medicine. Always follow a doctor's instructions, and never rely on this prototype as the only reminder.</p>
+    <section class="bento" aria-label="Project overview">
+      <figure class="tile-b tile-video span-2 rows-2" style="margin:0">
+        <span class="tag">Project video · 21 s</span>
+        <video src="media/videos/medalarm-project-video.mp4" poster="media/posters/medalarm-project-video.jpg" controls muted playsinline preload="metadata" aria-label="Project video: slicing the enclosure in Bambu Studio with our mentor, printing it on the Bambu Lab A1 mini, and the finished box with its lid"></video>
+      </figure>
+
+      <aside class="tile-b rx-label span-2 rows-2" aria-label="Project card">
+        <div class="rx-top"><b>Rx</b><span>Project card · Group No. 2</span></div>
+        <dl>
+          <dt>Device</dt><dd>ESP32 DevKit V1, buzzer, two buttons</dd>
+          <dt>Set-up</dt><dd>Any phone browser → <code>192.168.4.1</code></dd>
+          <dt>Screen</dt><dd>None (the phone is the screen)</dd>
+          <dt>Enclosure</dt><dd>SOLIDWORKS model, PLA print on a Bambu Lab A1 mini</dd>
+          <dt>Status</dt><dd><span class="status-chip chip-ok">Built</span> <span class="status-chip chip-wait">Testing in progress</span></dd>
+          <dt>Guide</dt><dd>Dr. Kiran Wakchaure</dd>
+        </dl>
+        <div class="rx-barcode" aria-hidden="true"></div>
+      </aside>
+
+      <article class="tile-b link span-2">
+        <p class="eyebrow">How it works</p>
+        <h2>Four steps, no app</h2>
+        <ol class="steps4">
+          <li><span>Switch on the box: it starts a Wi-Fi hotspot called <code>MedicineAlarm</code>.</span></li>
+          <li><span>Join it from your phone and open <code>192.168.4.1</code>.</span></li>
+          <li><span>Send the phone's time, then save the medicine name and daily time.</span></li>
+          <li><span>At that time it beeps until you press STOP, on the box or the phone.</span></li>
+        </ol>
+        <span class="go">See the system diagram</span>
+        <a class="stretch" href="design.html#glance" aria-label="See the system diagram"></a>
+      </article>
+
+      <article class="tile-b tile-stat link">
+        <p class="eyebrow">Why</p>
+        <b>0</b>
+        <p>screens on the box. The phone does that job better.</p>
+        <span class="go">Our reasoning</span>
+        <a class="stretch" href="design.html#why" aria-label="Why there is no screen"></a>
+      </article>
+
+      <article class="tile-b tile-red link">
+        <p class="eyebrow">Interactive</p>
+        <h3>Try it in your browser</h3>
+        <p>A simulated phone and box running the same logic as our firmware.</p>
+        <span class="go">Open the simulator</span>
+        <a class="stretch" href="code.html#try" aria-label="Open the simulator"></a>
+      </article>
+
+      <article class="tile-b tile-img link">
+        <img src="cad/medalarm-enclosure-assembly.png" alt="SOLIDWORKS model of the enclosure with the lid open" loading="lazy">
+        <div class="tile-text">
+          <p class="eyebrow">3D model</p>
+          <h3>SOLIDWORKS enclosure</h3>
+          <span class="go">Rotate it</span>
         </div>
-      </div>
+        <a class="stretch" href="build.html#enclosure" aria-label="Rotate the 3D enclosure model"></a>
+      </article>
+
+      <article class="tile-b tile-img link">
+        <img src="media/photos/bambu-a1-mini-printing-screen.jpg" alt="Bambu Lab A1 mini touchscreen at the start of the print" loading="lazy" style="object-position:50% 70%">
+        <div class="tile-text">
+          <p class="eyebrow">Printed</p>
+          <h3>Bambu Lab A1 mini</h3>
+          <p>98.66 g of PLA · 1 h 38 m</p>
+          <span class="go">Print settings</span>
+        </div>
+        <a class="stretch" href="build.html#fabrication" aria-label="Print settings on the Bambu Lab A1 mini"></a>
+      </article>
+
+      <article class="tile-b tile-navy link">
+        <p class="eyebrow">Firmware</p>
+        <h3>One Arduino sketch</h3>
+        <p>Hotspot, web page, clock, alarm and buttons, served at seven web addresses.</p>
+        <span class="go">Read the code</span>
+        <a class="stretch" href="code.html#code" aria-label="Read the firmware"></a>
+      </article>
+
+      <article class="tile-b link">
+        <p class="eyebrow">People</p>
+        <h3>Group No. 2</h3>
+        <p>Four FY B.Tech Mechanical students and our project guide.</p>
+        <span class="go">Meet the team</span>
+        <a class="stretch" href="team.html" aria-label="Meet the team"></a>
+      </article>
+
+      <article class="tile-b link span-2">
+        <p class="eyebrow">Where things stand</p>
+        <h3>Built, now testing</h3>
+        <ul class="mini-status">
+          <li><span>Concept without a screen</span><span class="status-chip chip-ok">Done</span></li>
+          <li><span>Enclosure modelled and printed</span><span class="status-chip chip-ok">Done</span></li>
+          <li><span>Wiring and soldering</span><span class="status-chip chip-ok">Done</span></li>
+          <li><span>Firmware and phone tests</span><span class="status-chip chip-wait">In progress</span></li>
+          <li><span>Measured results</span><span class="status-chip chip-plan">Next</span></li>
+        </ul>
+        <span class="go">Testing plan</span>
+        <a class="stretch" href="testing.html" aria-label="See the testing plan"></a>
+      </article>
+
+      <article class="tile-b link">
+        <p class="eyebrow">Inside</p>
+        <h3>6 parts</h3>
+        <p>ESP32, buzzer, two buttons, wires, USB power, and the printed box.</p>
+        <span class="go">Parts list</span>
+        <a class="stretch" href="design.html#parts" aria-label="Parts list"></a>
+      </article>
+
+      <article class="tile-b link">
+        <p class="eyebrow">Important</p>
+        <h3>A reminder aid</h3>
+        <p>Not a medical device, and version 1 doesn't call or text anyone.</p>
+        <span class="go">Safety notes</span>
+        <a class="stretch" href="testing.html#safety" aria-label="Safety notes"></a>
+      </article>
     </section>
+  </main>
 
-    <!-- 03 PARTS -->
-    <section class="chapter" id="parts" aria-labelledby="parts-h">
-      <div class="wrap">
-        <div class="chapter-head"><p class="kicker">Chapter 03</p><h2 id="parts-h">Parts list</h2><div class="rule"></div></div>
-        <p class="intro">Everything inside the box. The LCD, OLED and keypad from the first concept are gone. More notes are in <a href="docs/bill-of-materials.md">docs/bill-of-materials.md</a>.</p>
-        <div class="table-scroll">
-          <table class="table">
-            <thead><tr><th scope="col">Qty</th><th scope="col">Part</th><th scope="col">Job in the device</th><th scope="col">Note</th></tr></thead>
-            <tbody>
-              <tr><td class="qty">1</td><td><b>ESP32 DevKit V1</b></td><td>Hotspot, web page, clock, buzzer control</td><td>30-pin board, programmed from the Arduino IDE</td></tr>
-              <tr><td class="qty">1</td><td><b>Active buzzer</b></td><td>Beeps when a dose is due</td><td>3.3 V and low current, otherwise use a transistor</td></tr>
-              <tr><td class="qty">2</td><td><b>Tactile push buttons</b></td><td>Stop the alarm / raise an alert</td><td>6 × 6 mm; internal pull-ups, so no resistors</td></tr>
-              <tr><td class="qty">1</td><td><b>Wires</b></td><td>Connections</td><td>Breadboard first, then soldered inside the box</td></tr>
-              <tr><td class="qty">1</td><td><b>USB cable + 5 V adapter</b></td><td>Power and programming</td><td>A battery pack can come later</td></tr>
-              <tr><td class="qty">1</td><td><b>Printed enclosure</b></td><td>Box, inner plate, lid</td><td>White PLA, Bambu Lab A1 mini</td></tr>
-              <tr class="later"><td class="qty">opt.</td><td>DS3231 clock module</td><td>Keeps time through a power cut</td><td>Planned upgrade</td></tr>
-              <tr class="later"><td class="qty">opt.</td><td>SIM800L GSM module</td><td>SMS or call alerts</td><td>Needs its own supply for about 2 A peaks</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
+  <nav class="pager" aria-label="Previous and next page">
+    
+    <a class="next" href="design.html"><small>Next →</small><b>Design</b></a>
+  </nav>
 
-    <!-- 04 CIRCUIT -->
-    <section class="chapter" id="circuit" aria-labelledby="circuit-h">
-      <div class="wrap">
-        <div class="chapter-head"><p class="kicker">Chapter 04</p><h2 id="circuit-h">Circuit</h2><div class="rule"></div></div>
-        <div class="two">
-          <figure class="panel" style="margin:0">
-            <svg viewBox="60 22 470 446" role="img" aria-labelledby="pin-t pin-d">
-  <title id="pin-t">ESP32 DevKit V1 pins used by the medicine reminder</title>
-  <desc id="pin-d">30-pin ESP32 DevKit V1 seen from the top with the USB port at the bottom. D25 drives the buzzer, D26 reads the stop button, D27 reads the emergency button, and the GND pin on the same header is the common return. All other pins are unused.</desc>
-  <rect x="226" y="30" width="188" height="420" rx="12" class="svg-board"></rect>
-  <rect x="290" y="38" width="60" height="118" rx="4" class="svg-chip"></rect>
-  <path d="M298 48 h44 M298 58 h44 M298 68 h44" stroke="#8b939f" stroke-width="2"></path>
-  <text x="320" y="118" text-anchor="middle" style="font:700 10px Consolas,monospace;fill:#4b5563">ESP32</text>
-  <rect x="300" y="438" width="40" height="22" rx="3" class="svg-usb"></rect>
-  <circle cx="244" cy="78" r="6" class="svg-pin"></circle><text x="256" y="82" class="svg-pinlabel">EN</text><circle cx="244" cy="103" r="6" class="svg-pin"></circle><text x="256" y="107" class="svg-pinlabel">VP</text><circle cx="244" cy="128" r="6" class="svg-pin"></circle><text x="256" y="132" class="svg-pinlabel">VN</text><circle cx="244" cy="153" r="6" class="svg-pin"></circle><text x="256" y="157" class="svg-pinlabel">D34</text><circle cx="244" cy="178" r="6" class="svg-pin"></circle><text x="256" y="182" class="svg-pinlabel">D35</text><circle cx="244" cy="203" r="6" class="svg-pin"></circle><text x="256" y="207" class="svg-pinlabel">D32</text><circle cx="244" cy="228" r="6" class="svg-pin"></circle><text x="256" y="232" class="svg-pinlabel">D33</text><circle cx="244" cy="253" r="6" class="svg-pin-on"></circle><text x="256" y="257" class="svg-pinlabel">D25</text><path d="M238 253 H200" class="svg-flow-red"></path><text x="194" y="257" text-anchor="end" class="svg-m">Buzzer (+)</text><circle cx="244" cy="278" r="6" class="svg-pin-on"></circle><text x="256" y="282" class="svg-pinlabel">D26</text><path d="M238 278 H200" class="svg-flow-red"></path><text x="194" y="282" text-anchor="end" class="svg-m">Stop button</text><circle cx="244" cy="303" r="6" class="svg-pin-on"></circle><text x="256" y="307" class="svg-pinlabel">D27</text><path d="M238 303 H200" class="svg-flow-red"></path><text x="194" y="307" text-anchor="end" class="svg-m">Emergency button</text><circle cx="244" cy="328" r="6" class="svg-pin"></circle><text x="256" y="332" class="svg-pinlabel">D14</text><circle cx="244" cy="353" r="6" class="svg-pin"></circle><text x="256" y="357" class="svg-pinlabel">D12</text><circle cx="244" cy="378" r="6" class="svg-pin"></circle><text x="256" y="382" class="svg-pinlabel">D13</text><circle cx="244" cy="403" r="6" class="svg-pin-on"></circle><text x="256" y="407" class="svg-pinlabel">GND</text><path d="M238 403 H200" class="svg-flow-red"></path><text x="194" y="407" text-anchor="end" class="svg-m">GND (common)</text><circle cx="244" cy="428" r="6" class="svg-pin"></circle><text x="256" y="432" class="svg-pinlabel">VIN</text><circle cx="396" cy="78" r="6" class="svg-pin"></circle><text x="384" y="82" text-anchor="end" class="svg-pinlabel">D23</text><circle cx="396" cy="103" r="6" class="svg-pin"></circle><text x="384" y="107" text-anchor="end" class="svg-pinlabel">D22</text><circle cx="396" cy="128" r="6" class="svg-pin"></circle><text x="384" y="132" text-anchor="end" class="svg-pinlabel">TX0</text><circle cx="396" cy="153" r="6" class="svg-pin"></circle><text x="384" y="157" text-anchor="end" class="svg-pinlabel">RX0</text><circle cx="396" cy="178" r="6" class="svg-pin"></circle><text x="384" y="182" text-anchor="end" class="svg-pinlabel">D21</text><circle cx="396" cy="203" r="6" class="svg-pin"></circle><text x="384" y="207" text-anchor="end" class="svg-pinlabel">D19</text><circle cx="396" cy="228" r="6" class="svg-pin"></circle><text x="384" y="232" text-anchor="end" class="svg-pinlabel">D18</text><circle cx="396" cy="253" r="6" class="svg-pin"></circle><text x="384" y="257" text-anchor="end" class="svg-pinlabel">D5</text><circle cx="396" cy="278" r="6" class="svg-pin"></circle><text x="384" y="282" text-anchor="end" class="svg-pinlabel">TX2</text><circle cx="396" cy="303" r="6" class="svg-pin"></circle><text x="384" y="307" text-anchor="end" class="svg-pinlabel">RX2</text><circle cx="396" cy="328" r="6" class="svg-pin"></circle><text x="384" y="332" text-anchor="end" class="svg-pinlabel">D4</text><circle cx="396" cy="353" r="6" class="svg-pin"></circle><text x="384" y="357" text-anchor="end" class="svg-pinlabel">D2</text><circle cx="396" cy="378" r="6" class="svg-pin"></circle><text x="384" y="382" text-anchor="end" class="svg-pinlabel">D15</text><circle cx="396" cy="403" r="6" class="svg-pin"></circle><text x="384" y="407" text-anchor="end" class="svg-pinlabel">GND</text><circle cx="396" cy="428" r="6" class="svg-pin"></circle><text x="384" y="432" text-anchor="end" class="svg-pinlabel">3V3</text>
-  <path d="M342 449 C380 470 420 470 440 462" class="svg-flow"></path>
-  <text x="446" y="466" class="svg-n">USB 5 V</text>
-</svg>
-            <figcaption class="caption">Pin positions are for the common 30-pin DevKit V1. Always check the labels printed on your own board.</figcaption>
-          </figure>
-          <div>
-            <ul class="pinlist">
-              <li><b>GPIO 25</b><span><strong>Buzzer +</strong>Pulsed 400 ms on and 400 ms off while the alarm rings.</span></li>
-              <li><b>GPIO 26</b><span><strong>Stop button</strong>Connects to GND when pressed and reads <code>LOW</code> through the internal pull-up.</span></li>
-              <li><b>GPIO 27</b><span><strong>Emergency button</strong>Wired the same way; a press sets the alert flag.</span></li>
-              <li><b>GND</b><span><strong>Common return</strong>For the buzzer (−) and one side of each button.</span></li>
-              <li><b>USB</b><span><strong>5 V power</strong>Also used to upload the firmware.</span></li>
-            </ul>
-            <div class="note">
-              <h3>Mind the pin current</h3>
-              <p>An ESP32 pin should supply only about 20 mA. If your buzzer draws more, switch it through a small NPN transistor instead of connecting it straight to the pin.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+  <footer class="footer">
+    <span>Smart Medicine Reminder · Group No. 2 · Sanjivani University Makerspace</span>
+    <span>Siddharth Pund's edition · <a href="https://github.com/siddharth007-ai/Smart-Medicine-Reminder">source on GitHub</a></span>
+  </footer>
 
-    <!-- 05 ENCLOSURE -->
-    <section class="chapter" id="enclosure" aria-labelledby="enclosure-h">
-      <div class="wrap">
-        <div class="chapter-head"><p class="kicker">Chapter 05</p><h2 id="enclosure-h">Enclosure design</h2><div class="rule"></div></div>
-        <p class="intro">We modelled the enclosure in SOLIDWORKS as three parts: an open-top box, an inner plate that sits inside it, and a flat lid. Drag the model below to look around it.</p>
-        <div class="two">
-          <div>
-            <div class="viewer" id="viewer" data-stl="cad/medalarm-enclosure-assembly.stl">
-              <span class="viewer-tag">SOLIDWORKS model</span>
-              <img src="cad/medalarm-enclosure-assembly.png" alt="SOLIDWORKS isometric view of the enclosure: open-top square box with the inner plate inside and the flat lid swung open">
-            </div>
-            <div class="viewer-tools">
-              <button class="small-btn" type="button" id="viewer-reset">Reset view</button>
-              <button class="small-btn" type="button" id="viewer-spin" aria-pressed="true">Auto-rotate: on</button>
-              <a class="small-btn" href="cad/medalarm-enclosure-assembly.step" download>Download STEP</a>
-              <a class="small-btn" href="https://github.com/siddharth007-ai/Smart-Medicine-Reminder/tree/main/cad">All CAD files</a>
-            </div>
-            <p class="viewer-hint" id="viewer-hint">Drag to rotate, scroll or pinch to zoom. If 3D cannot load, the SOLIDWORKS render is shown instead.</p>
-          </div>
-          <div>
-            <div class="dims">
-              <div class="dim"><b>100 × 100 × 103 mm</b>Box (Part1), open top</div>
-              <div class="dim"><b>97 × 97 × 3 mm</b>Inner plate (Part2)</div>
-              <div class="dim"><b>100 × 100 × 3 mm</b>Lid (Part3)</div>
-            </div>
-            <p>The box is sized for the ESP32, the buzzer and the wiring, with space for a USB cable. The lid has holes for the wires to the buttons and buzzer. The model shows the lid swung open so you can see inside.</p>
-            <p>Files in the repository: native SOLIDWORKS parts and assembly, a STEP file for other CAD programs, and STL files for slicing.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 06 FABRICATION -->
-    <section class="chapter" id="fabrication" aria-labelledby="fab-h">
-      <div class="wrap">
-        <div class="chapter-head"><p class="kicker">Chapter 06</p><h2 id="fab-h">Printing on the Bambu Lab A1 mini</h2><div class="rule"></div></div>
-        <p class="intro">We sliced the parts in Bambu Studio on a Makerspace computer and sent the job to the A1 mini over the local network. These values are copied from the slicer's result screen.</p>
-        <div class="tiles">
-          <div class="tile hl"><small>Printer</small><b>Bambu Lab A1 mini</b></div>
-          <div class="tile"><small>Nozzle</small><b>0.4 mm · standard flow</b></div>
-          <div class="tile"><small>Filament</small><b>PLA Basic, white</b></div>
-          <div class="tile"><small>Profile</small><b>0.28 mm Extra Draft</b></div>
-          <div class="tile"><small>Plate</small><b>Textured PEI</b></div>
-          <div class="tile"><small>Adhesion</small><b>5 mm outer brim</b></div>
-          <div class="tile"><small>Prime tower</small><b>On</b></div>
-          <div class="tile"><small>Bed levelling / flow cal.</small><b>On / On</b></div>
-          <div class="tile hl"><small>Filament used</small><b>32.56 m · 98.66 g</b></div>
-          <div class="tile hl"><small>Time</small><b>1 h 27 m print · 1 h 38 m total</b></div>
-        </div>
-        <div class="two">
-          <figure class="panel" style="margin:0;padding:0;overflow:hidden">
-            <button class="zoom" type="button" data-zoom="media/photos/bambu-studio-send-print-job.jpg" data-caption="Bambu Studio 'Send print job' window: A1 mini, PLA, 1 h 38 m, 98.66 g.">
-              <img src="media/photos/bambu-studio-send-print-job.jpg" loading="lazy" alt="Bambu Studio send print job window for the enclosure on the A1 mini">
-            </button>
-          </figure>
-          <div>
-            <h3>Why we chose these settings</h3>
-            <p>The box hides electronics, so a smooth finish did not matter. The 0.28 mm Extra Draft profile prints much faster than the default. A 5 mm brim keeps the thin, tall walls from lifting off the textured plate.</p>
-            <p>The printer heats up, levels the bed and calibrates the flow automatically before the first layer.</p>
-          </div>
-        </div>
-        <details class="more">
-          <summary>Printer data sheet (manufacturer figures)</summary>
-          <div class="more-body">
-            <div class="table-scroll" style="margin:0">
-              <table class="table">
-                <tbody>
-                  <tr><th scope="row">Technology</th><td>FDM, bed-slinger</td><th scope="row">Build volume</th><td>180 × 180 × 180 mm</td></tr>
-                  <tr><th scope="row">Hot end</th><td>All-metal, up to 300 °C</td><th scope="row">Bed</th><td>Up to 80 °C</td></tr>
-                  <tr><th scope="row">Nozzles</th><td>0.4 mm (used); 0.2, 0.6, 0.8 mm</td><th scope="row">Filament</th><td>1.75 mm</td></tr>
-                  <tr><th scope="row">Max speed</th><td>500 mm/s</td><th scope="row">Max acceleration</th><td>10,000 mm/s²</td></tr>
-                  <tr><th scope="row">Good materials</th><td>PLA (used), PETG, TPU, PVA</td><th scope="row">Not recommended</th><td>ABS, ASA, PC, PA, fibre-filled</td></tr>
-                  <tr><th scope="row">Screen</th><td>2.4-inch touchscreen</td><th scope="row">Connection</th><td>Wi-Fi, microSD</td></tr>
-                  <tr><th scope="row">Power</th><td>100–240 V AC, 150 W max</td><th scope="row">Size, weight</th><td>347 × 315 × 365 mm, 5.5 kg</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="caption">Source: <a href="https://bambulab.com/en-us/a1-mini/tech-specs">Bambu Lab A1 mini technical specifications</a>. These are the maker's figures; we did not measure them.</p>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <!-- 07 BUILD LOG -->
-    <section class="chapter" id="log" aria-labelledby="log-h">
-      <div class="wrap">
-        <div class="chapter-head"><p class="kicker">Chapter 07</p><h2 id="log-h">Build log</h2><div class="rule"></div></div>
-        <p class="log-hint">Scroll sideways to see each step. Click a photo to enlarge it.</p>
-        <div class="log" tabindex="0" role="region" aria-label="Build log, scroll sideways">
-          <article class="log-card">
-            <div class="log-img"><span class="log-icon" aria-hidden="true">Rx</span></div>
-            <div class="log-body"><span class="log-step">STEP 1</span> <span class="status-chip chip-ok">Done</span><h3>Removed the screen</h3><p>Moved every setting to a phone web page and chose ESP32-only control over a GSM version.</p></div>
-          </article>
-          <article class="log-card">
-            <div class="log-img"><button class="zoom" type="button" data-zoom="cad/medalarm-enclosure-assembly.png" data-caption="SOLIDWORKS assembly: box, inner plate and lid."><img src="cad/medalarm-enclosure-assembly.png" loading="lazy" alt="SOLIDWORKS model of the enclosure"></button></div>
-            <div class="log-body"><span class="log-step">STEP 2</span> <span class="status-chip chip-ok">Done</span><h3>Modelled the box</h3><p>Box, inner plate and lid as three SOLIDWORKS parts, exported to STEP and STL.</p></div>
-          </article>
-          <article class="log-card">
-            <div class="log-img"><button class="zoom" type="button" data-zoom="media/photos/slicing-in-bambu-studio-1.jpg" data-caption="Slicing the enclosure in Bambu Studio with our mentor."><img src="media/photos/slicing-in-bambu-studio-1.jpg" loading="lazy" alt="Student slicing the enclosure while a mentor watches"></button></div>
-            <div class="log-body"><span class="log-step">STEP 3</span> <span class="status-chip chip-ok">Done</span><h3>Sliced with our mentor</h3><p>Set up the print in Bambu Studio at the Makerspace with the Extra Draft profile.</p></div>
-          </article>
-          <article class="log-card">
-            <div class="log-img"><button class="zoom" type="button" data-zoom="media/photos/bambu-a1-mini-printing-screen.jpg" data-caption="A1 mini screen at the start of the job: 0 %, about 1 h 38 m to go."><img src="media/photos/bambu-a1-mini-printing-screen.jpg" loading="lazy" alt="A1 mini touchscreen at 0 percent, 1 hour 38 minutes remaining"></button></div>
-            <div class="log-body"><span class="log-step">STEP 4</span> <span class="status-chip chip-ok">Done</span><h3>Printed on the A1 mini</h3><p>The nozzle was heating (101 °C shown) at the start. The box and lid came out clean in white PLA.</p></div>
-          </article>
-          <article class="log-card">
-            <div class="log-img"><span class="log-icon" aria-hidden="true">⚡</span></div>
-            <div class="log-body"><span class="log-step">STEP 5</span> <span class="status-chip chip-ok">Done</span><h3>Wired and soldered</h3><p>Soldered the leads and routed them into the box, through holes in the lid.</p></div>
-          </article>
-          <article class="log-card">
-            <div class="log-img"><span class="log-icon" aria-hidden="true">{ }</span></div>
-            <div class="log-body"><span class="log-step">STEP 6</span> <span class="status-chip chip-wait">In progress</span><h3>Firmware and phone tests</h3><p>Uploading the sketch, joining the hotspot and setting the first reminders.</p></div>
-          </article>
-          <article class="log-card">
-            <div class="log-img"><span class="log-icon" aria-hidden="true">✓</span></div>
-            <div class="log-body"><span class="log-step">STEP 7</span> <span class="status-chip chip-plan">Next</span><h3>Publish results</h3><p>Run the checks in Chapter 10 and post the measured numbers here.</p></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 08 FIRMWARE -->
-    <section class="chapter" id="code" aria-labelledby="code-h">
-      <div class="wrap">
-        <div class="chapter-head"><p class="kicker">Chapter 08</p><h2 id="code-h">Firmware</h2><div class="rule"></div></div>
-        <p class="intro">One Arduino sketch runs everything. Install the ESP32 board package in the Arduino IDE, choose <em>ESP32 Dev Module</em>, and upload <a href="firmware/medicine_alarm/medicine_alarm.ino">firmware/medicine_alarm/medicine_alarm.ino</a>.</p>
-        <div class="tabs" role="tablist" aria-label="Firmware views">
-          <button class="tab" role="tab" id="tab-logic" aria-controls="panel-logic" aria-selected="true" type="button">How it behaves</button>
-          <button class="tab" role="tab" id="tab-routes" aria-controls="panel-routes" aria-selected="false" tabindex="-1" type="button">Web addresses</button>
-          <button class="tab" role="tab" id="tab-source" aria-controls="panel-source" aria-selected="false" tabindex="-1" type="button">Source code</button>
-        </div>
-        <div class="tabpanel" role="tabpanel" id="panel-logic" aria-labelledby="tab-logic">
-          <figure class="panel" style="margin-top:0">
-            <div class="panel-scroll" tabindex="0" role="region" aria-label="State diagram, scroll sideways on small screens"><svg viewBox="0 0 900 330" role="img" aria-labelledby="st-t st-d">
-  <title id="st-t">Firmware states</title>
-  <desc id="st-d">The device starts with its clock not set. Setting the time from the phone moves it to Waiting. When the clock reaches the reminder time it moves to Ringing. The stop button or the phone's stop command moves it to Silenced for today, and the next day it returns to Waiting. Separately, an emergency flag is raised by the emergency button or the phone and cleared from the phone.</desc>
-  <defs>
-    <marker id="ar-n" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="svg-arrow"></path></marker>
-    <marker id="ar-r" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="svg-arrow-red"></path></marker>
-  </defs>
-  <rect x="20" y="90" width="160" height="70" rx="35" class="svg-node"></rect>
-  <text x="100" y="122" text-anchor="middle" class="svg-h">Clock not set</text>
-  <text x="100" y="142" text-anchor="middle" class="svg-t">after power-up</text>
-  <rect x="250" y="90" width="160" height="70" rx="35" class="svg-node-main"></rect>
-  <text x="330" y="122" text-anchor="middle" class="svg-h">Waiting</text>
-  <text x="330" y="142" text-anchor="middle" class="svg-t">checks time every loop</text>
-  <rect x="480" y="90" width="160" height="70" rx="35" class="svg-node-red"></rect>
-  <text x="560" y="122" text-anchor="middle" class="svg-h">Ringing</text>
-  <text x="560" y="142" text-anchor="middle" class="svg-t">buzzer 400 ms on / off</text>
-  <rect x="710" y="90" width="170" height="70" rx="35" class="svg-node"></rect>
-  <text x="795" y="122" text-anchor="middle" class="svg-h">Silenced</text>
-  <text x="795" y="142" text-anchor="middle" class="svg-t">until tomorrow</text>
-  <path d="M182 125 H246" class="svg-flow" marker-end="url(#ar-n)"></path>
-  <text x="214" y="112" text-anchor="middle" class="svg-n">/settime</text>
-  <path d="M412 125 H476" class="svg-flow-red" marker-end="url(#ar-r)"></path>
-  <text x="444" y="82" text-anchor="middle" class="svg-m">time =</text>
-  <text x="444" y="96" text-anchor="middle" class="svg-m">reminder</text>
-  <path d="M642 125 H706" class="svg-flow" marker-end="url(#ar-n)"></path>
-  <text x="674" y="82" text-anchor="middle" class="svg-n">stop button</text>
-  <text x="674" y="96" text-anchor="middle" class="svg-n">or /stop</text>
-  <path d="M795 88 C795 30 330 30 330 86" class="svg-flow" marker-end="url(#ar-n)"></path>
-  <text x="562" y="22" text-anchor="middle" class="svg-n">next day (or a new reminder is saved)</text>
-  <rect x="20" y="210" width="860" height="104" rx="16" class="svg-node-dash"></rect>
-  <text x="40" y="236" class="svg-t">Emergency flag (runs alongside the alarm)</text>
-  <rect x="250" y="248" width="160" height="50" rx="25" class="svg-node"></rect>
-  <text x="330" y="279" text-anchor="middle" class="svg-h">No alert</text>
-  <rect x="560" y="248" width="160" height="50" rx="25" class="svg-node-red"></rect>
-  <text x="640" y="279" text-anchor="middle" class="svg-h">ALERT</text>
-  <path d="M412 262 H556" class="svg-flow-red" marker-end="url(#ar-r)"></path>
-  <text x="484" y="254" text-anchor="middle" class="svg-m">GPIO 27 or /emergency</text>
-  <path d="M558 288 H414" class="svg-flow" marker-end="url(#ar-n)"></path>
-  <text x="484" y="306" text-anchor="middle" class="svg-n">/clear</text>
-</svg></div>
-          </figure>
-        </div>
-        <div class="tabpanel" role="tabpanel" id="panel-routes" aria-labelledby="tab-routes" hidden>
-          <div class="table-scroll" style="margin-top:0">
-            <table class="table">
-              <thead><tr><th scope="col">Address</th><th scope="col">What it does</th></tr></thead>
-              <tbody>
-                <tr><td><code>/</code></td><td>The control page with forms and buttons</td></tr>
-                <tr><td><code>/settime</code></td><td>Copies the phone's date and time to the box</td></tr>
-                <tr><td><code>/save</code></td><td>Stores the medicine name and daily time (checked before saving)</td></tr>
-                <tr><td><code>/status</code></td><td>Shows the medicine, reminder, whether the clock is set, and the alarm and alert state</td></tr>
-                <tr><td><code>/stop</code></td><td>Silences the buzzer</td></tr>
-                <tr><td><code>/emergency</code></td><td>Raises the alert flag</td></tr>
-                <tr><td><code>/clear</code></td><td>Clears the alert flag</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-        <div class="tabpanel" role="tabpanel" id="panel-source" aria-labelledby="tab-source" hidden>
-          <div class="code" id="code-box">
-            <div class="code-bar">
-              <span>firmware/medicine_alarm/medicine_alarm.ino</span>
-              <span>
-                <button class="small-btn" type="button" id="code-more">Show all</button>
-                <button class="small-btn" type="button" id="code-copy">Copy</button>
-              </span>
-            </div>
-            <pre><code id="code-src">/*
-  MedAlarm - Smart Medicine Reminder and Emergency Alert System
-  Board : ESP32 DevKit V1 (Arduino IDE, &quot;ESP32 Dev Module&quot;)
-  Mode  : ESP32 runs its own Wi-Fi access point; the phone connects to it
-          and opens http://192.168.4.1 to set the reminder. No LCD/OLED.
-
-  Wiring (see docs/wiring.md)
-    Active buzzer  +  -&gt; GPIO 25     -  -&gt; GND
-    Stop button       -&gt; GPIO 26 and GND (internal pull-up)
-    Emergency button  -&gt; GPIO 27 and GND (internal pull-up)
-
-  Changes from the first draft:
-    - /save validates the time BEFORE changing the stored reminder.
-    - /clear resets the emergency flag (previously it could never be cleared).
-*/
-
-#include &lt;WiFi.h&gt;
-#include &lt;WebServer.h&gt;
-#include &lt;time.h&gt;
-
-const char* apName = &quot;MedicineAlarm&quot;;
-const char* apPassword = &quot;MedAlarm123&quot;;   // change before demonstrating
-
-WebServer server(80);
-
-const int BUZZER_PIN = 25;
-const int STOP_PIN = 26;
-const int EMERGENCY_PIN = 27;
-
-String medicine = &quot;Medicine&quot;;
-int alarmHour = 9;
-int alarmMinute = 0;
-
-bool alarmActive = false;
-bool emergencyAlert = false;
-int lastTriggeredDay = -1;
-
-const char* page = R&quot;HTML(
-&lt;!doctype html&gt;
-&lt;html&gt;
-&lt;head&gt;
-&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
-&lt;title&gt;Medicine Alarm&lt;/title&gt;
-&lt;style&gt;
-body{font-family:Arial;max-width:440px;margin:25px auto;
-padding:16px;background:#f1f5f9;color:#172033}
-section{background:white;padding:18px;border-radius:14px;
-margin-bottom:14px}
-input,button{font-size:16px;padding:12px;margin:5px 0;
-width:100%;box-sizing:border-box}
-button{background:#176b62;color:white;border:0;border-radius:8px}
-&lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;h2&gt;Medicine Reminder&lt;/h2&gt;
-&lt;section&gt;
-&lt;form action=&quot;/save&quot;&gt;
-&lt;label&gt;Medicine name&lt;/label&gt;
-&lt;input name=&quot;med&quot; maxlength=&quot;40&quot; required&gt;
-&lt;label&gt;Reminder time&lt;/label&gt;
-&lt;input type=&quot;time&quot; name=&quot;time&quot; value=&quot;09:00&quot; required&gt;
-&lt;button&gt;Save reminder&lt;/button&gt;
-&lt;/form&gt;
-&lt;/section&gt;
-&lt;section&gt;
-&lt;form action=&quot;/settime&quot;&gt;
-&lt;label&gt;Current phone time (24-hour format)&lt;/label&gt;
-&lt;input name=&quot;time&quot; type=&quot;datetime-local&quot; required&gt;
-&lt;button&gt;Set device time&lt;/button&gt;
-&lt;/form&gt;
-&lt;/section&gt;
-&lt;section&gt;
-&lt;button onclick=&quot;location.href=&#x27;/status&#x27;&quot;&gt;Check status&lt;/button&gt;
-&lt;button onclick=&quot;location.href=&#x27;/stop&#x27;&quot;&gt;Stop buzzer&lt;/button&gt;
-&lt;button onclick=&quot;if(confirm(&#x27;Send emergency alert?&#x27;))location.href=&#x27;/emergency&#x27;&quot;&gt;
-Emergency alert
-&lt;/button&gt;
-&lt;button onclick=&quot;location.href=&#x27;/clear&#x27;&quot;&gt;Clear emergency&lt;/button&gt;
-&lt;/section&gt;
-&lt;/body&gt;
-&lt;/html&gt;
-)HTML&quot;;
-
-bool clockIsSet() {
-  time_t now = time(nullptr);
-  return now &gt; 1700000000;
-}
-
-void stopAlarm() {
-  alarmActive = false;
-  digitalWrite(BUZZER_PIN, LOW);
-}
-
-void redirectHome() {
-  server.sendHeader(&quot;Location&quot;, &quot;/&quot;);
-  server.send(303);
-}
-
-void handleRoot() {
-  server.send(200, &quot;text/html&quot;, page);
-}
-
-void handleSave() {
-  if (!server.hasArg(&quot;med&quot;) || !server.hasArg(&quot;time&quot;)) {
-    server.send(400, &quot;text/plain&quot;, &quot;Invalid reminder settings&quot;);
-    return;
-  }
-
-  String t = server.arg(&quot;time&quot;);
-  int colon = t.indexOf(&#x27;:&#x27;);
-  if (colon &lt;= 0) {
-    server.send(400, &quot;text/plain&quot;, &quot;Invalid reminder settings&quot;);
-    return;
-  }
-
-  int newHour = t.substring(0, colon).toInt();
-  int newMinute = t.substring(colon + 1).toInt();
-  if (newHour &lt; 0 || newHour &gt; 23 || newMinute &lt; 0 || newMinute &gt; 59) {
-    server.send(400, &quot;text/plain&quot;, &quot;Invalid reminder settings&quot;);
-    return;
-  }
-
-  medicine = server.arg(&quot;med&quot;);
-  alarmHour = newHour;
-  alarmMinute = newMinute;
-  lastTriggeredDay = -1;
-  redirectHome();
-}
-
-void handleSetTime() {
-  if (!server.hasArg(&quot;time&quot;)) {
-    server.send(400, &quot;text/plain&quot;, &quot;Missing time&quot;);
-    return;
-  }
-
-  String t = server.arg(&quot;time&quot;);
-  int y, mo, d, h, mi;
-
-  if (sscanf(t.c_str(), &quot;%d-%d-%dT%d:%d&quot;, &amp;y, &amp;mo, &amp;d, &amp;h, &amp;mi) != 5 ||
-      y &lt; 2024 || mo &lt; 1 || mo &gt; 12 || d &lt; 1 || d &gt; 31 ||
-      h &lt; 0 || h &gt; 23 || mi &lt; 0 || mi &gt; 59) {
-    server.send(400, &quot;text/plain&quot;, &quot;Invalid date and time&quot;);
-    return;
-  }
-
-  struct tm tmNow = {};
-  tmNow.tm_year = y - 1900;
-  tmNow.tm_mon = mo - 1;
-  tmNow.tm_mday = d;
-  tmNow.tm_hour = h;
-  tmNow.tm_min = mi;
-  tmNow.tm_isdst = -1;
-
-  time_t epoch = mktime(&amp;tmNow);
-  struct timeval tv = { epoch, 0 };
-  settimeofday(&amp;tv, nullptr);
-  redirectHome();
-}
-
-void handleStatus() {
-  String s = &quot;Medicine: &quot; + medicine +
-    &quot;\nReminder: &quot; + String(alarmHour) + &quot;:&quot; +
-    (alarmMinute &lt; 10 ? &quot;0&quot; : &quot;&quot;) + String(alarmMinute) +
-    &quot;\nClock set: &quot; + String(clockIsSet() ? &quot;Yes&quot; : &quot;No&quot;) +
-    &quot;\nAlarm active: &quot; + String(alarmActive ? &quot;Yes&quot; : &quot;No&quot;) +
-    &quot;\nEmergency alert: &quot; + String(emergencyAlert ? &quot;YES&quot; : &quot;No&quot;);
-  server.send(200, &quot;text/plain&quot;, s);
-}
-
-void handleStop() {
-  stopAlarm();
-  redirectHome();
-}
-
-void handleEmergency() {
-  emergencyAlert = true;
-  server.send(200, &quot;text/plain&quot;,
-    &quot;Emergency alert registered on the device. &quot;
-    &quot;No SMS or telephone call was sent.&quot;);
-}
-
-void handleClear() {
-  emergencyAlert = false;
-  redirectHome();
-}
-
-void setup() {
-  Serial.begin(115200);
-
-  pinMode(BUZZER_PIN, OUTPUT);
-  digitalWrite(BUZZER_PIN, LOW);
-  pinMode(STOP_PIN, INPUT_PULLUP);
-  pinMode(EMERGENCY_PIN, INPUT_PULLUP);
-
-  WiFi.mode(WIFI_AP);
-  WiFi.softAP(apName, apPassword);
-
-  server.on(&quot;/&quot;, handleRoot);
-  server.on(&quot;/save&quot;, handleSave);
-  server.on(&quot;/settime&quot;, handleSetTime);
-  server.on(&quot;/status&quot;, handleStatus);
-  server.on(&quot;/stop&quot;, handleStop);
-  server.on(&quot;/emergency&quot;, handleEmergency);
-  server.on(&quot;/clear&quot;, handleClear);
-  server.begin();
-
-  Serial.print(&quot;Connect to Wi-Fi: &quot;);
-  Serial.println(apName);
-  Serial.print(&quot;Open browser at http://&quot;);
-  Serial.println(WiFi.softAPIP());
-}
-
-void loop() {
-  server.handleClient();
-
-  if (digitalRead(STOP_PIN) == LOW) {
-    stopAlarm();
-  }
-
-  if (digitalRead(EMERGENCY_PIN) == LOW) {
-    emergencyAlert = true;
-  }
-
-  if (clockIsSet()) {
-    time_t now = time(nullptr);
-    struct tm localTime;
-    localtime_r(&amp;now, &amp;localTime);
-
-    if (localTime.tm_hour == alarmHour &amp;&amp;
-        localTime.tm_min == alarmMinute &amp;&amp;
-        localTime.tm_yday != lastTriggeredDay) {
-      alarmActive = true;
-      lastTriggeredDay = localTime.tm_yday;
-    }
-  }
-
-  if (alarmActive) {
-    digitalWrite(BUZZER_PIN, (millis() / 400) % 2);   // beep 400 ms on / off
-  } else {
-    digitalWrite(BUZZER_PIN, LOW);
-  }
-
-  delay(10);
-}
-</code></pre>
-          </div>
-        </div>
-        <div class="note">
-          <h3>Limits of version 1</h3>
-          <ul>
-            <li>It stores one daily reminder. Several medicines will need a schedule list.</li>
-            <li>The time is lost when the power goes off. A DS3231 clock module will fix this.</li>
-            <li>The alert only appears on the status page; nobody else is notified yet.</li>
-            <li>The default Wi-Fi password is printed in the code, so change it before a demo.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- 09 TRY IT -->
-    <section class="chapter" id="try" aria-labelledby="try-h">
-      <div class="wrap">
-        <div class="chapter-head"><p class="kicker">Chapter 09</p><h2 id="try-h">Try it</h2><div class="rule"></div></div>
-        <p class="intro">With the real box you join the <code>MedicineAlarm</code> Wi-Fi (default password <code>MedAlarm123</code>), open <code>192.168.4.1</code>, send the time, then save a reminder. Below you can try the same steps on a simulated phone and box.</p>
-        <div class="sim-warning" role="note"><strong>Simulation only.</strong> This runs a copy of the firmware's logic in your browser. It does not connect to any real device.</div>
-        <div class="lab">
-          <div class="handset" aria-label="Simulated phone">
-            <div class="handset-screen">
-              <div class="handset-bar">Wi-Fi: MedicineAlarm <span id="ph-clock" style="float:right">--:--</span><span class="addr">192.168.4.1</span></div>
-              <div class="handset-body">
-                <h4>Medicine Reminder</h4>
-                <div class="handset-card">
-                  <label for="ph-med">Medicine name</label>
-                  <input id="ph-med" maxlength="40" value="Vitamin D">
-                  <label for="ph-time">Reminder time</label>
-                  <input id="ph-time" type="time" value="20:00">
-                  <button type="button" id="ph-save">Save reminder</button>
-                </div>
-                <div class="handset-card">
-                  <label for="ph-now">Phone's current time</label>
-                  <input id="ph-now" type="time" value="19:59">
-                  <button type="button" id="ph-settime">Set device time</button>
-                </div>
-                <div class="handset-card">
-                  <button type="button" id="ph-stop">Stop buzzer</button>
-                  <button type="button" class="sos" id="ph-sos">Emergency alert</button>
-                  <button type="button" class="plain" id="ph-clear">Clear emergency</button>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="device" aria-label="Simulated device">
-            <div class="device-top">
-              <div class="box-art" id="box-art">
-                <span class="sos-led" id="sos-led" title="Emergency light"></span>
-                <span class="buzzer" title="Buzzer"></span>
-                <button type="button" class="hw hw-stop" id="hw-stop" aria-label="Physical stop button">STOP</button>
-                <button type="button" class="hw hw-sos" id="hw-sos" aria-label="Physical emergency button">SOS</button>
-              </div>
-              <div class="readout">
-                <div class="clock" id="dev-clock">--:--:--</div>
-                <dl class="kv">
-                  <dt>Medicine</dt><dd id="kv-med">Medicine</dd>
-                  <dt>Reminder</dt><dd id="kv-rem">09:00</dd>
-                  <dt>Clock set</dt><dd id="kv-clock">No</dd>
-                  <dt>Alarm</dt><dd id="kv-alarm">Off</dd>
-                  <dt>Emergency</dt><dd id="kv-sos">No</dd>
-                </dl>
-              </div>
-            </div>
-            <div class="device-controls">
-              <span>Simulated time speed</span>
-              <div class="seg" role="group" aria-label="Simulated time speed">
-                <button type="button" data-speed="1" aria-pressed="false">1×</button>
-                <button type="button" data-speed="10" aria-pressed="true">10×</button>
-                <button type="button" data-speed="60" aria-pressed="false">60×</button>
-              </div>
-              <label><input type="checkbox" id="sim-beep"> Sound</label>
-              <button class="small-btn" type="button" id="sim-reset">Start over</button>
-            </div>
-            <div class="sim-log" id="sim-log" aria-live="polite"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 10 VALIDATION -->
-    <section class="chapter" id="validation" aria-labelledby="val-h">
-      <div class="wrap">
-        <div class="chapter-head"><p class="kicker">Chapter 10</p><h2 id="val-h">Validation</h2><div class="rule"></div></div>
-        <p class="intro">The box is built and these checks are under way. Results will be added when they are measured. Until then every row says <em>pending</em>. Raw readings go in <a href="data/test-log-template.csv">data/test-log-template.csv</a>.</p>
-        <div class="table-scroll">
-          <table class="table">
-            <thead><tr><th scope="col">Check</th><th scope="col">How we test it</th><th scope="col">We record</th><th scope="col">Result</th></tr></thead>
-            <tbody>
-              <tr><td><b>On time</b></td><td>Reminder set 2 min ahead, buzzer start compared with the phone clock, 10 runs</td><td>Delay in seconds</td><td><span class="status-chip chip-wait">Pending</span></td></tr>
-              <tr><td><b>Clock drift</b></td><td>Box left running 24 h, then compared with the phone</td><td>Seconds per day</td><td><span class="status-chip chip-wait">Pending</span></td></tr>
-              <tr><td><b>Stopping</b></td><td>Physical button and phone button during an alarm</td><td>Stops every time, no repeat the same day</td><td><span class="status-chip chip-wait">Pending</span></td></tr>
-              <tr><td><b>Alert flag</b></td><td>Emergency button, then the status page, then Clear</td><td>Shown and cleared correctly</td><td><span class="status-chip chip-wait">Pending</span></td></tr>
-              <tr><td><b>Wi-Fi range</b></td><td>Walk away with the phone, indoors and through one wall</td><td>Distance in metres</td><td><span class="status-chip chip-wait">Pending</span></td></tr>
-              <tr><td><b>Loudness</b></td><td>Phone sound-meter app 1 m from the box</td><td>dB, and whether it is heard in the next room</td><td><span class="status-chip chip-wait">Pending</span></td></tr>
-              <tr><td><b>Power cut</b></td><td>Unplug and replug the box</td><td>Shows "clock not set", recovers after setting the time</td><td><span class="status-chip chip-wait">Pending</span></td></tr>
-              <tr><td><b>Fit</b></td><td>Close the lid with everything inside</td><td>No strain on wires, USB reachable</td><td><span class="status-chip chip-wait">Pending</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- 11 SAFETY -->
-    <section class="chapter" id="safety" aria-labelledby="safety-h">
-      <div class="wrap">
-        <div class="chapter-head"><p class="kicker">Chapter 11</p><h2 id="safety-h">Safety notes</h2><div class="rule"></div></div>
-        <div class="safety">
-          <div>It is a reminder aid, not a medical device. Do not make it the only reminder for important medicine.</div>
-          <div>It runs only on low-voltage USB power. Never connect mains wiring to it.</div>
-          <div>Solder in a ventilated place and keep the iron in its stand. PLA softens at about 60 °C, so let joints cool before touching the box.</div>
-          <div>Check the buzzer's current before wiring it straight to a pin, and add a transistor if needed.</div>
-          <div>In version 1 the emergency button does not call or text anyone. Never present it as an emergency service.</div>
-          <div>Change the default Wi-Fi password so nobody nearby can change the reminders.</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 12 MEDIA -->
-    <section class="chapter" id="media" aria-labelledby="media-h">
-      <div class="wrap">
-        <div class="chapter-head"><p class="kicker">Chapter 12</p><h2 id="media-h">Media</h2><div class="rule"></div></div>
-        <p class="intro">Real photos and video from our build, only resized for the web. Click a photo to view it full size, and use the arrow keys to browse.</p>
-        <div class="wall">
-          <figure><video src="media/videos/medalarm-project-video.mp4" poster="media/posters/medalarm-project-video.jpg" controls muted playsinline preload="none"></video><figcaption><b>Project video</b>21 s, from slicing to the finished box</figcaption></figure>
-          <figure><button class="zoom" type="button" data-zoom="media/photos/bambu-a1-mini-printing-screen.jpg" data-caption="Bambu Lab A1 mini at the start of the print."><img src="media/photos/bambu-a1-mini-printing-screen.jpg" loading="lazy" alt="A1 mini screen"></button><figcaption><b>A1 mini screen</b>Job starting, about 1 h 38 m to go</figcaption></figure>
-          <figure><button class="zoom" type="button" data-zoom="media/photos/slicing-in-bambu-studio-1.jpg" data-caption="Slicing with our mentor in Bambu Studio."><img src="media/photos/slicing-in-bambu-studio-1.jpg" loading="lazy" alt="Slicing with our mentor"></button><figcaption><b>With our mentor</b>Setting up the slice</figcaption></figure>
-          <figure><button class="zoom" type="button" data-zoom="cad/medalarm-enclosure-assembly.png" data-caption="SOLIDWORKS assembly: box, inner plate and lid."><img src="cad/medalarm-enclosure-assembly.png" loading="lazy" alt="SOLIDWORKS enclosure model"></button><figcaption><b>SOLIDWORKS model</b>Box, inner plate and lid</figcaption></figure>
-          <figure><button class="zoom" type="button" data-zoom="media/photos/slicing-in-bambu-studio-2.jpg" data-caption="At the Makerspace computers, preparing the print."><img src="media/photos/slicing-in-bambu-studio-2.jpg" loading="lazy" alt="Students at the Makerspace computers"></button><figcaption><b>Makerspace</b>Preparing the print</figcaption></figure>
-          <figure><button class="zoom" type="button" data-zoom="media/photos/bambu-studio-send-print-job.jpg" data-caption="Send print job: A1 mini, PLA, 98.66 g."><img src="media/photos/bambu-studio-send-print-job.jpg" loading="lazy" alt="Send print job window"></button><figcaption><b>Sending the job</b>98.66 g of PLA, 0.4 mm nozzle</figcaption></figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- 13 TEAM -->
-    <section class="chapter" id="team" aria-labelledby="team-h">
-      <div class="wrap">
-        <div class="chapter-head"><p class="kicker">Chapter 13</p><h2 id="team-h">Team · Group No. 2</h2><div class="rule"></div></div>
-        <div class="team">
-          <div class="member publisher"><span class="avatar">SP</span><div><b>Siddharth Pund</b><span>FY B.Tech Mechanical · publishes this edition</span></div></div>
-          <div class="member"><span class="avatar">PS</span><div><b>Pranav Shelke</b><span>FY B.Tech Mechanical</span></div></div>
-          <div class="member"><span class="avatar">VJ</span><div><b>Vivek Jadhav</b><span>FY B.Tech Mechanical</span></div></div>
-          <div class="member"><span class="avatar">HP</span><div><b>Harshad Pagar</b><span>FY B.Tech Mechanical</span></div></div>
-          <div class="member"><span class="avatar">KW</span><div><b>Dr. Kiran Wakchaure</b><span>Project Guide</span></div></div>
-          <div class="member"><span class="avatar">SU</span><div><b>Sanjivani University Makerspace</b><span>Bambu Lab A1 mini · Bambu Studio</span></div></div>
-        </div>
-        <h3 style="margin-top:40px">What's in the repository</h3>
-        <div class="files">index.html                  this website
-assets/                     styles, scripts, icon, 3D viewer library (three.js)
-firmware/medicine_alarm/    Arduino sketch for the ESP32
-cad/                        SOLIDWORKS parts and assembly, STEP, STL
-docs/                       overview, parts, wiring, printing, testing
-data/test-log-template.csv  blank sheet for test readings
-media/                      photos, project video, preview image</div>
-      </div>
-    </section>
-    </main>
-
-    <footer class="footer">
-      <span>Smart Medicine Reminder · Group No. 2 · Sanjivani University Makerspace</span>
-      <span>Siddharth Pund's edition · <a href="https://github.com/siddharth007-ai/Smart-Medicine-Reminder">source on GitHub</a> · <a href="#cover">back to top ↑</a></span>
-    </footer>
-  </div>
+  <nav class="tabbar" aria-label="Pages">
+    <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+    <a href="design.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg>Design</a>
+    <a href="build.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>Build</a>
+    <a href="code.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5.5l-3 13"/></svg>Code</a>
+    <a href="testing.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9"/></svg>Testing</a>
+    <a href="team.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.5A6.5 6.5 0 0 1 21.5 20"/></svg>Team</a>
+  </nav>
 
   <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
     <button class="lb-x" type="button" aria-label="Close">×</button>

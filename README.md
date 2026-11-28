@@ -5,6 +5,8 @@ Edition published by [Siddharth Pund](https://github.com/siddharth007-ai)
 
 🌐 **Website:** https://siddharth007-ai.github.io/Smart-Medicine-Reminder/
 
+Pages: [Home](https://siddharth007-ai.github.io/Smart-Medicine-Reminder/) · [Design](https://siddharth007-ai.github.io/Smart-Medicine-Reminder/design.html) · [Build](https://siddharth007-ai.github.io/Smart-Medicine-Reminder/build.html) · [Code](https://siddharth007-ai.github.io/Smart-Medicine-Reminder/code.html) · [Testing](https://siddharth007-ai.github.io/Smart-Medicine-Reminder/testing.html) · [Team](https://siddharth007-ai.github.io/Smart-Medicine-Reminder/team.html)
+
 A small box that beeps when a dose is due and has an emergency button on the side. There is no display on the device. The ESP32 runs its own Wi-Fi hotspot, and the medicine name and daily reminder time are set from any phone browser at `192.168.4.1`. The enclosure was modelled in SOLIDWORKS and printed in PLA on a Bambu Lab A1 mini.
 
 ![Preview](media/og-image.jpg)
@@ -43,6 +45,7 @@ A small box that beeps when a dose is due and has an emergency button on the sid
 | `data/` | Blank test log |
 | `media/` | Photos, project video, preview image |
 | `assets/` | Website styles, scripts, three.js (MIT licence) for the 3D viewer |
+| `*.html` | The website's six pages: Home, Design, Build, Code, Testing, Team |
 
 ## Team
 

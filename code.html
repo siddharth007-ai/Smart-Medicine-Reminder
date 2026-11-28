@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ee">
+  <title>Code · Smart Medicine Reminder | Group No. 2</title>
+  <meta name="description" content="How to use the medicine reminder from a phone, the ESP32 Arduino firmware, and an in-browser simulator of its logic.">
+  <link rel="canonical" href="https://siddharth007-ai.github.io/Smart-Medicine-Reminder/code.html">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://siddharth007-ai.github.io/Smart-Medicine-Reminder/code.html">
+  <meta property="og:title" content="Code · Smart Medicine Reminder | Group No. 2">
+  <meta property="og:description" content="How to use the medicine reminder from a phone, the ESP32 Arduino firmware, and an in-browser simulator of its logic.">
+  <meta property="og:image" content="https://siddharth007-ai.github.io/Smart-Medicine-Reminder/media/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+    try {
+      var saved = localStorage.getItem("smr-theme");
+      if (saved === "dark" || saved === "light") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="./assets/css/site.css">
+  <script defer src="./assets/js/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-mark" aria-hidden="true">Rx</span>
+        <span><b>Smart Medicine Reminder</b><small>Group No. 2 · Sanjivani University</small></span>
+      </a>
+      <nav class="menu" aria-label="Pages">
+        <a href="index.html">Home</a>
+        <a href="design.html">Design</a>
+        <a href="build.html">Build</a>
+        <a href="code.html" aria-current="page">Code</a>
+        <a href="testing.html">Testing</a>
+        <a href="team.html">Team</a>
+      </nav>
+      <div class="mast-actions">
+        <button class="pill-button" id="theme" type="button">Dark mode</button>
+        <a class="pill-button gh" href="https://github.com/siddharth007-ai/Smart-Medicine-Reminder">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="crumbs"><a href="index.html">Home</a> / Code</p>
+        <h1>The <em>code</em>, and how to use it</h1>
+        <p class="lead">One Arduino sketch turns the ESP32 into a tiny web server with a clock and an alarm. Read it, then try it in the simulator.</p>
+        <nav class="jump" aria-label="On this page">
+        <a href="#use"><span>1</span>Using the box</a>
+        <a href="#code"><span>2</span>Firmware</a>
+        <a href="#try"><span>3</span>Simulator</a>
+        </nav>
+      </div>
+    </section>
+    <section class="chapter" id="use" aria-labelledby="use-h">
+      <div class="wrap">
+        <div class="chapter-head"><p class="kicker">Code · Part 1</p><h2 id="use-h">Using the box</h2><div class="rule"></div></div>
+        <p class="intro">You need the box, a USB power supply and any phone with a web browser. Nothing has to be installed on the phone.</p>
+        <ol class="howto">
+          <li><b>Power it</b>Plug the box into a USB charger. It starts a Wi-Fi hotspot called <code>MedicineAlarm</code>.</li>
+          <li><b>Connect</b>Join that network from your phone. The default password is <code>MedAlarm123</code>.</li>
+          <li><b>Open the page</b>Type <code>192.168.4.1</code> into the browser's address bar.</li>
+          <li><b>Set the clock</b>Press <em>Set device time</em> so the box copies the phone's time.</li>
+          <li><b>Save a reminder</b>Enter the medicine name and the daily time, then press <em>Save</em>.</li>
+          <li><b>When it beeps</b>Take the dose and press STOP on the box or <em>Stop buzzer</em> on the phone.</li>
+        </ol>
+      </div>
+    </section>
+<section class="chapter" id="code" aria-labelledby="code-h">
+      <div class="wrap">
+        <div class="chapter-head"><p class="kicker">Code · Part 2</p><h2 id="code-h">Firmware</h2><div class="rule"></div></div>
+        <p class="intro">One Arduino sketch runs everything. Install the ESP32 board package in the Arduino IDE, choose <em>ESP32 Dev Module</em>, and upload <a href="firmware/medicine_alarm/medicine_alarm.ino">firmware/medicine_alarm/medicine_alarm.ino</a>.</p>
+        <div class="tabs" role="tablist" aria-label="Firmware views">
+          <button class="tab" role="tab" id="tab-logic" aria-controls="panel-logic" aria-selected="true" type="button">How it behaves</button>
+          <button class="tab" role="tab" id="tab-routes" aria-controls="panel-routes" aria-selected="false" tabindex="-1" type="button">Web addresses</button>
+          <button class="tab" role="tab" id="tab-source" aria-controls="panel-source" aria-selected="false" tabindex="-1" type="button">Source code</button>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="panel-logic" aria-labelledby="tab-logic">
+          <figure class="panel" style="margin-top:0">
+            <div class="panel-scroll" tabindex="0" role="region" aria-label="State diagram, scroll sideways on small screens"><svg viewBox="0 0 900 330" role="img" aria-labelledby="st-t st-d">
+  <title id="st-t">Firmware states</title>
+  <desc id="st-d">The device starts with its clock not set. Setting the time from the phone moves it to Waiting. When the clock reaches the reminder time it moves to Ringing. The stop button or the phone's stop command moves it to Silenced for today, and the next day it returns to Waiting. Separately, an emergency flag is raised by the emergency button or the phone and cleared from the phone.</desc>
+  <defs>
+    <marker id="ar-n" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="svg-arrow"></path></marker>
+    <marker id="ar-r" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="svg-arrow-red"></path></marker>
+  </defs>
+  <rect x="20" y="90" width="160" height="70" rx="35" class="svg-node"></rect>
+  <text x="100" y="122" text-anchor="middle" class="svg-h">Clock not set</text>
+  <text x="100" y="142" text-anchor="middle" class="svg-t">after power-up</text>
+  <rect x="250" y="90" width="160" height="70" rx="35" class="svg-node-main"></rect>
+  <text x="330" y="122" text-anchor="middle" class="svg-h">Waiting</text>
+  <text x="330" y="142" text-anchor="middle" class="svg-t">checks time every loop</text>
+  <rect x="480" y="90" width="160" height="70" rx="35" class="svg-node-red"></rect>
+  <text x="560" y="122" text-anchor="middle" class="svg-h">Ringing</text>
+  <text x="560" y="142" text-anchor="middle" class="svg-t">buzzer 400 ms on / off</text>
+  <rect x="710" y="90" width="170" height="70" rx="35" class="svg-node"></rect>
+  <text x="795" y="122" text-anchor="middle" class="svg-h">Silenced</text>
+  <text x="795" y="142" text-anchor="middle" class="svg-t">until tomorrow</text>
+  <path d="M182 125 H246" class="svg-flow" marker-end="url(#ar-n)"></path>
+  <text x="214" y="112" text-anchor="middle" class="svg-n">/settime</text>
+  <path d="M412 125 H476" class="svg-flow-red" marker-end="url(#ar-r)"></path>
+  <text x="444" y="82" text-anchor="middle" class="svg-m">time =</text>
+  <text x="444" y="96" text-anchor="middle" class="svg-m">reminder</text>
+  <path d="M642 125 H706" class="svg-flow" marker-end="url(#ar-n)"></path>
+  <text x="674" y="82" text-anchor="middle" class="svg-n">stop button</text>
+  <text x="674" y="96" text-anchor="middle" class="svg-n">or /stop</text>
+  <path d="M795 88 C795 30 330 30 330 86" class="svg-flow" marker-end="url(#ar-n)"></path>
+  <text x="562" y="22" text-anchor="middle" class="svg-n">next day (or a new reminder is saved)</text>
+  <rect x="20" y="210" width="860" height="104" rx="16" class="svg-node-dash"></rect>
+  <text x="40" y="236" class="svg-t">Emergency flag (runs alongside the alarm)</text>
+  <rect x="250" y="248" width="160" height="50" rx="25" class="svg-node"></rect>
+  <text x="330" y="279" text-anchor="middle" class="svg-h">No alert</text>
+  <rect x="560" y="248" width="160" height="50" rx="25" class="svg-node-red"></rect>
+  <text x="640" y="279" text-anchor="middle" class="svg-h">ALERT</text>
+  <path d="M412 262 H556" class="svg-flow-red" marker-end="url(#ar-r)"></path>
+  <text x="484" y="254" text-anchor="middle" class="svg-m">GPIO 27 or /emergency</text>
+  <path d="M558 288 H414" class="svg-flow" marker-end="url(#ar-n)"></path>
+  <text x="484" y="306" text-anchor="middle" class="svg-n">/clear</text>
+</svg></div>
+          </figure>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="panel-routes" aria-labelledby="tab-routes" hidden>
+          <div class="table-scroll" style="margin-top:0">
+            <table class="table">
+              <thead><tr><th scope="col">Address</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>/</code></td><td>The control page with forms and buttons</td></tr>
+                <tr><td><code>/settime</code></td><td>Copies the phone's date and time to the box</td></tr>
+                <tr><td><code>/save</code></td><td>Stores the medicine name and daily time (checked before saving)</td></tr>
+                <tr><td><code>/status</code></td><td>Shows the medicine, reminder, whether the clock is set, and the alarm and alert state</td></tr>
+                <tr><td><code>/stop</code></td><td>Silences the buzzer</td></tr>
+                <tr><td><code>/emergency</code></td><td>Raises the alert flag</td></tr>
+                <tr><td><code>/clear</code></td><td>Clears the alert flag</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="panel-source" aria-labelledby="tab-source" hidden>
+          <div class="code" id="code-box">
+            <div class="code-bar">
+              <span>firmware/medicine_alarm/medicine_alarm.ino</span>
+              <span>
+                <button class="small-btn" type="button" id="code-more">Show all</button>
+                <button class="small-btn" type="button" id="code-copy">Copy</button>
+              </span>
+            </div>
+            <pre><code id="code-src">/*
+  MedAlarm - Smart Medicine Reminder and Emergency Alert System
+  Board : ESP32 DevKit V1 (Arduino IDE, &quot;ESP32 Dev Module&quot;)
+  Mode  : ESP32 runs its own Wi-Fi access point; the phone connects to it
+          and opens http://192.168.4.1 to set the reminder. No LCD/OLED.
+
+  Wiring (see docs/wiring.md)
+    Active buzzer  +  -&gt; GPIO 25     -  -&gt; GND
+    Stop button       -&gt; GPIO 26 and GND (internal pull-up)
+    Emergency button  -&gt; GPIO 27 and GND (internal pull-up)
+
+  Changes from the first draft:
+    - /save validates the time BEFORE changing the stored reminder.
+    - /clear resets the emergency flag (previously it could never be cleared).
+*/
+
+#include &lt;WiFi.h&gt;
+#include &lt;WebServer.h&gt;
+#include &lt;time.h&gt;
+
+const char* apName = &quot;MedicineAlarm&quot;;
+const char* apPassword = &quot;MedAlarm123&quot;;   // change before demonstrating
+
+WebServer server(80);
+
+const int BUZZER_PIN = 25;
+const int STOP_PIN = 26;
+const int EMERGENCY_PIN = 27;
+
+String medicine = &quot;Medicine&quot;;
+int alarmHour = 9;
+int alarmMinute = 0;
+
+bool alarmActive = false;
+bool emergencyAlert = false;
+int lastTriggeredDay = -1;
+
+const char* page = R&quot;HTML(
+&lt;!doctype html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;Medicine Alarm&lt;/title&gt;
+&lt;style&gt;
+body{font-family:Arial;max-width:440px;margin:25px auto;
+padding:16px;background:#f1f5f9;color:#172033}
+section{background:white;padding:18px;border-radius:14px;
+margin-bottom:14px}
+input,button{font-size:16px;padding:12px;margin:5px 0;
+width:100%;box-sizing:border-box}
+button{background:#176b62;color:white;border:0;border-radius:8px}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;Medicine Reminder&lt;/h2&gt;
+&lt;section&gt;
+&lt;form action=&quot;/save&quot;&gt;
+&lt;label&gt;Medicine name&lt;/label&gt;
+&lt;input name=&quot;med&quot; maxlength=&quot;40&quot; required&gt;
+&lt;label&gt;Reminder time&lt;/label&gt;
+&lt;input type=&quot;time&quot; name=&quot;time&quot; value=&quot;09:00&quot; required&gt;
+&lt;button&gt;Save reminder&lt;/button&gt;
+&lt;/form&gt;
+&lt;/section&gt;
+&lt;section&gt;
+&lt;form action=&quot;/settime&quot;&gt;
+&lt;label&gt;Current phone time (24-hour format)&lt;/label&gt;
+&lt;input name=&quot;time&quot; type=&quot;datetime-local&quot; required&gt;
+&lt;button&gt;Set device time&lt;/button&gt;
+&lt;/form&gt;
+&lt;/section&gt;
+&lt;section&gt;
+&lt;button onclick=&quot;location.href=&#x27;/status&#x27;&quot;&gt;Check status&lt;/button&gt;
+&lt;button onclick=&quot;location.href=&#x27;/stop&#x27;&quot;&gt;Stop buzzer&lt;/button&gt;
+&lt;button onclick=&quot;if(confirm(&#x27;Send emergency alert?&#x27;))location.href=&#x27;/emergency&#x27;&quot;&gt;
+Emergency alert
+&lt;/button&gt;
+&lt;button onclick=&quot;location.href=&#x27;/clear&#x27;&quot;&gt;Clear emergency&lt;/button&gt;
+&lt;/section&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+)HTML&quot;;
+
+bool clockIsSet() {
+  time_t now = time(nullptr);
+  return now &gt; 1700000000;
+}
+
+void stopAlarm() {
+  alarmActive = false;
+  digitalWrite(BUZZER_PIN, LOW);
+}
+
+void redirectHome() {
+  server.sendHeader(&quot;Location&quot;, &quot;/&quot;);
+  server.send(303);
+}
+
+void handleRoot() {
+  server.send(200, &quot;text/html&quot;, page);
+}
+
+void handleSave() {
+  if (!server.hasArg(&quot;med&quot;) || !server.hasArg(&quot;time&quot;)) {
+    server.send(400, &quot;text/plain&quot;, &quot;Invalid reminder settings&quot;);
+    return;
+  }
+
+  String t = server.arg(&quot;time&quot;);
+  int colon = t.indexOf(&#x27;:&#x27;);
+  if (colon &lt;= 0) {
+    server.send(400, &quot;text/plain&quot;, &quot;Invalid reminder settings&quot;);
+    return;
+  }
+
+  int newHour = t.substring(0, colon).toInt();
+  int newMinute = t.substring(colon + 1).toInt();
+  if (newHour &lt; 0 || newHour &gt; 23 || newMinute &lt; 0 || newMinute &gt; 59) {
+    server.send(400, &quot;text/plain&quot;, &quot;Invalid reminder settings&quot;);
+    return;
+  }
+
+  medicine = server.arg(&quot;med&quot;);
+  alarmHour = newHour;
+  alarmMinute = newMinute;
+  lastTriggeredDay = -1;
+  redirectHome();
+}
+
+void handleSetTime() {
+  if (!server.hasArg(&quot;time&quot;)) {
+    server.send(400, &quot;text/plain&quot;, &quot;Missing time&quot;);
+    return;
+  }
+
+  String t = server.arg(&quot;time&quot;);
+  int y, mo, d, h, mi;
+
+  if (sscanf(t.c_str(), &quot;%d-%d-%dT%d:%d&quot;, &amp;y, &amp;mo, &amp;d, &amp;h, &amp;mi) != 5 ||
+      y &lt; 2024 || mo &lt; 1 || mo &gt; 12 || d &lt; 1 || d &gt; 31 ||
+      h &lt; 0 || h &gt; 23 || mi &lt; 0 || mi &gt; 59) {
+    server.send(400, &quot;text/plain&quot;, &quot;Invalid date and time&quot;);
+    return;
+  }
+
+  struct tm tmNow = {};
+  tmNow.tm_year = y - 1900;
+  tmNow.tm_mon = mo - 1;
+  tmNow.tm_mday = d;
+  tmNow.tm_hour = h;
+  tmNow.tm_min = mi;
+  tmNow.tm_isdst = -1;
+
+  time_t epoch = mktime(&amp;tmNow);
+  struct timeval tv = { epoch, 0 };
+  settimeofday(&amp;tv, nullptr);
+  redirectHome();
+}
+
+void handleStatus() {
+  String s = &quot;Medicine: &quot; + medicine +
+    &quot;\nReminder: &quot; + String(alarmHour) + &quot;:&quot; +
+    (alarmMinute &lt; 10 ? &quot;0&quot; : &quot;&quot;) + String(alarmMinute) +
+    &quot;\nClock set: &quot; + String(clockIsSet() ? &quot;Yes&quot; : &quot;No&quot;) +
+    &quot;\nAlarm active: &quot; + String(alarmActive ? &quot;Yes&quot; : &quot;No&quot;) +
+    &quot;\nEmergency alert: &quot; + String(emergencyAlert ? &quot;YES&quot; : &quot;No&quot;);
+  server.send(200, &quot;text/plain&quot;, s);
+}
+
+void handleStop() {
+  stopAlarm();
+  redirectHome();
+}
+
+void handleEmergency() {
+  emergencyAlert = true;
+  server.send(200, &quot;text/plain&quot;,
+    &quot;Emergency alert registered on the device. &quot;
+    &quot;No SMS or telephone call was sent.&quot;);
+}
+
+void handleClear() {
+  emergencyAlert = false;
+  redirectHome();
+}
+
+void setup() {
+  Serial.begin(115200);
+
+  pinMode(BUZZER_PIN, OUTPUT);
+  digitalWrite(BUZZER_PIN, LOW);
+  pinMode(STOP_PIN, INPUT_PULLUP);
+  pinMode(EMERGENCY_PIN, INPUT_PULLUP);
+
+  WiFi.mode(WIFI_AP);
+  WiFi.softAP(apName, apPassword);
+
+  server.on(&quot;/&quot;, handleRoot);
+  server.on(&quot;/save&quot;, handleSave);
+  server.on(&quot;/settime&quot;, handleSetTime);
+  server.on(&quot;/status&quot;, handleStatus);
+  server.on(&quot;/stop&quot;, handleStop);
+  server.on(&quot;/emergency&quot;, handleEmergency);
+  server.on(&quot;/clear&quot;, handleClear);
+  server.begin();
+
+  Serial.print(&quot;Connect to Wi-Fi: &quot;);
+  Serial.println(apName);
+  Serial.print(&quot;Open browser at http://&quot;);
+  Serial.println(WiFi.softAPIP());
+}
+
+void loop() {
+  server.handleClient();
+
+  if (digitalRead(STOP_PIN) == LOW) {
+    stopAlarm();
+  }
+
+  if (digitalRead(EMERGENCY_PIN) == LOW) {
+    emergencyAlert = true;
+  }
+
+  if (clockIsSet()) {
+    time_t now = time(nullptr);
+    struct tm localTime;
+    localtime_r(&amp;now, &amp;localTime);
+
+    if (localTime.tm_hour == alarmHour &amp;&amp;
+        localTime.tm_min == alarmMinute &amp;&amp;
+        localTime.tm_yday != lastTriggeredDay) {
+      alarmActive = true;
+      lastTriggeredDay = localTime.tm_yday;
+    }
+  }
+
+  if (alarmActive) {
+    digitalWrite(BUZZER_PIN, (millis() / 400) % 2);   // beep 400 ms on / off
+  } else {
+    digitalWrite(BUZZER_PIN, LOW);
+  }
+
+  delay(10);
+}
+</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+<section class="chapter" id="try" aria-labelledby="try-h">
+      <div class="wrap">
+        <div class="chapter-head"><p class="kicker">Code · Part 3</p><h2 id="try-h">Try it</h2><div class="rule"></div></div>
+        <p class="intro">The same steps on a simulated phone and box. Tip: set the device time to a minute before the reminder and watch the buzzer start.</p>
+        <div class="sim-warning" role="note"><strong>Simulation only.</strong> This runs a copy of the firmware's logic in your browser. It does not connect to any real device.</div>
+        <div class="lab">
+          <div class="handset" aria-label="Simulated phone">
+            <div class="handset-screen">
+              <div class="handset-bar">Wi-Fi: MedicineAlarm <span id="ph-clock" style="float:right">--:--</span><span class="addr">192.168.4.1</span></div>
+              <div class="handset-body">
+                <h4>Medicine Reminder</h4>
+                <div class="handset-card">
+                  <label for="ph-med">Medicine name</label>
+                  <input id="ph-med" maxlength="40" value="Vitamin D">
+                  <label for="ph-time">Reminder time</label>
+                  <input id="ph-time" type="time" value="20:00">
+                  <button type="button" id="ph-save">Save reminder</button>
+                </div>
+                <div class="handset-card">
+                  <label for="ph-now">Phone's current time</label>
+                  <input id="ph-now" type="time" value="19:59">
+                  <button type="button" id="ph-settime">Set device time</button>
+                </div>
+                <div class="handset-card">
+                  <button type="button" id="ph-stop">Stop buzzer</button>
+                  <button type="button" class="sos" id="ph-sos">Emergency alert</button>
+                  <button type="button" class="plain" id="ph-clear">Clear emergency</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="device" aria-label="Simulated device">
+            <div class="device-top">
+              <div class="box-art" id="box-art">
+                <span class="sos-led" id="sos-led" title="Emergency light"></span>
+                <span class="buzzer" title="Buzzer"></span>
+                <button type="button" class="hw hw-stop" id="hw-stop" aria-label="Physical stop button">STOP</button>
+                <button type="button" class="hw hw-sos" id="hw-sos" aria-label="Physical emergency button">SOS</button>
+              </div>
+              <div class="readout">
+                <div class="clock" id="dev-clock">--:--:--</div>
+                <dl class="kv">
+                  <dt>Medicine</dt><dd id="kv-med">Medicine</dd>
+                  <dt>Reminder</dt><dd id="kv-rem">09:00</dd>
+                  <dt>Clock set</dt><dd id="kv-clock">No</dd>
+                  <dt>Alarm</dt><dd id="kv-alarm">Off</dd>
+                  <dt>Emergency</dt><dd id="kv-sos">No</dd>
+                </dl>
+              </div>
+            </div>
+            <div class="device-controls">
+              <span>Simulated time speed</span>
+              <div class="seg" role="group" aria-label="Simulated time speed">
+                <button type="button" data-speed="1" aria-pressed="false">1×</button>
+                <button type="button" data-speed="10" aria-pressed="true">10×</button>
+                <button type="button" data-speed="60" aria-pressed="false">60×</button>
+              </div>
+              <label><input type="checkbox" id="sim-beep"> Sound</label>
+              <button class="small-btn" type="button" id="sim-reset">Start over</button>
+            </div>
+            <div class="sim-log" id="sim-log" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="pager" aria-label="Previous and next page">
+    <a class="prev" href="build.html"><small>← Previous</small><b>Build</b></a>
+    <a class="next" href="testing.html"><small>Next →</small><b>Testing</b></a>
+  </nav>
+
+  <footer class="footer">
+    <span>Smart Medicine Reminder · Group No. 2 · Sanjivani University Makerspace</span>
+    <span>Siddharth Pund's edition · <a href="https://github.com/siddharth007-ai/Smart-Medicine-Reminder">source on GitHub</a></span>
+  </footer>
+
+  <nav class="tabbar" aria-label="Pages">
+    <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+    <a href="design.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg>Design</a>
+    <a href="build.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>Build</a>
+    <a href="code.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5.5l-3 13"/></svg>Code</a>
+    <a href="testing.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9"/></svg>Testing</a>
+    <a href="team.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.5A6.5 6.5 0 0 1 21.5 20"/></svg>Team</a>
+  </nav>
+
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button class="lb-x" type="button" aria-label="Close">×</button>
+    <button class="lb-l" type="button" aria-label="Previous photo">‹</button>
+    <figure><img alt=""><figcaption></figcaption></figure>
+    <button class="lb-r" type="button" aria-label="Next photo">›</button>
+  </div>
+</body>
+</html>

@@ -1,5 +1,6 @@
 /* Smart Medicine Reminder — Siddharth Pund's edition
-   Sidebar contents, theme, photo viewer, firmware tabs and the logic simulator. */
+   Multi-page site: theme, photo viewer, firmware tabs and the logic simulator.
+   Each feature only runs on pages that contain it. */
 (function () {
   "use strict";
 
@@ -30,58 +31,15 @@
   });
   labelTheme();
 
-  /* ---------- sidebar drawer on small screens ---------- */
-  const sidebar = $("#sidebar");
-  const scrim = $("#scrim");
-  const openButton = $("#open-toc");
-
-  function setDrawer(open) {
-    sidebar.classList.toggle("open", open);
-    scrim.classList.toggle("open", open);
-    openButton.setAttribute("aria-expanded", String(open));
-  }
-
-  openButton.addEventListener("click", function () {
-    setDrawer(!sidebar.classList.contains("open"));
-  });
-  scrim.addEventListener("click", function () {
-    setDrawer(false);
-  });
-  $$(".toc a, .sidebar .logo").forEach(function (link) {
-    link.addEventListener("click", function () {
-      setDrawer(false);
-    });
-  });
-
-  /* ---------- highlight the chapter being read ---------- */
-  const tocLinks = $$(".toc a");
-  const chapters = tocLinks
-    .map(function (link) {
-      return document.getElementById(link.getAttribute("href").slice(1));
-    })
-    .filter(Boolean);
-
-  function markCurrent() {
-    let current = chapters[0];
-    chapters.forEach(function (chapter) {
-      if (chapter.getBoundingClientRect().top < window.innerHeight * 0.35) {
-        current = chapter;
-      }
-    });
-    tocLinks.forEach(function (link) {
-      link.classList.toggle("current", link.getAttribute("href") === "#" + current.id);
-    });
-  }
-  window.addEventListener("scroll", markCurrent, { passive: true });
-  markCurrent();
-
   /* ---------- photo viewer ---------- */
   const lb = $("#lb");
+  const zoomButtons = $$("[data-zoom]");
+  if (lb && zoomButtons.length) {
   const lbImg = $("img", lb);
   const lbCap = $("figcaption", lb);
   const photos = [];
 
-  $$("[data-zoom]").forEach(function (button) {
+  zoomButtons.forEach(function (button) {
     const src = button.getAttribute("data-zoom");
     if (!photos.some(function (p) { return p.src === src; })) {
       photos.push({ src: src, caption: button.getAttribute("data-caption") || "" });
@@ -135,6 +93,7 @@
       showPhoto(photoIndex + 1);
     }
   });
+  }
 
   /* ---------- firmware tabs ---------- */
   const tabs = $$('[role="tab"]');
@@ -163,6 +122,7 @@
   const codeBox = $("#code-box");
   const moreButton = $("#code-more");
   const copyButton = $("#code-copy");
+  if (codeBox && moreButton && copyButton) {
 
   moreButton.addEventListener("click", function () {
     const open = codeBox.classList.toggle("open");
@@ -175,8 +135,12 @@
     );
     setTimeout(function () { copyButton.textContent = "Copy"; }, 1800);
   });
+  }
 
   /* ---------- simulator: same rules as loop() in medicine_alarm.ino ---------- */
+  if (!$("#sim-log")) {
+    return;
+  }
   const state = {};
   let speed = 10;
 

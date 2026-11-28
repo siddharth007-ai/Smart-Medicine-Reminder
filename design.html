@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ee">
+  <title>Design · Smart Medicine Reminder | Group No. 2</title>
+  <meta name="description" content="Why the medicine reminder has no screen, the ESP32 system diagram, the parts list and the wiring.">
+  <link rel="canonical" href="https://siddharth007-ai.github.io/Smart-Medicine-Reminder/design.html">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://siddharth007-ai.github.io/Smart-Medicine-Reminder/design.html">
+  <meta property="og:title" content="Design · Smart Medicine Reminder | Group No. 2">
+  <meta property="og:description" content="Why the medicine reminder has no screen, the ESP32 system diagram, the parts list and the wiring.">
+  <meta property="og:image" content="https://siddharth007-ai.github.io/Smart-Medicine-Reminder/media/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+    try {
+      var saved = localStorage.getItem("smr-theme");
+      if (saved === "dark" || saved === "light") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="./assets/css/site.css">
+  <script defer src="./assets/js/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-mark" aria-hidden="true">Rx</span>
+        <span><b>Smart Medicine Reminder</b><small>Group No. 2 · Sanjivani University</small></span>
+      </a>
+      <nav class="menu" aria-label="Pages">
+        <a href="index.html">Home</a>
+        <a href="design.html" aria-current="page">Design</a>
+        <a href="build.html">Build</a>
+        <a href="code.html">Code</a>
+        <a href="testing.html">Testing</a>
+        <a href="team.html">Team</a>
+      </nav>
+      <div class="mast-actions">
+        <button class="pill-button" id="theme" type="button">Dark mode</button>
+        <a class="pill-button gh" href="https://github.com/siddharth007-ai/Smart-Medicine-Reminder">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="crumbs"><a href="index.html">Home</a> / Design</p>
+        <h1>How it's <em>designed</em></h1>
+        <p class="lead">Why the box has no screen, how the phone and the ESP32 talk, what's inside, and how it's wired.</p>
+        <nav class="jump" aria-label="On this page">
+        <a href="#why"><span>1</span>Why we built it</a>
+        <a href="#glance"><span>2</span>System</a>
+        <a href="#parts"><span>3</span>Parts</a>
+        <a href="#circuit"><span>4</span>Circuit</a>
+        </nav>
+      </div>
+    </section>
+<section class="chapter" id="why" aria-labelledby="why-h">
+      <div class="wrap">
+        <div class="chapter-head"><p class="kicker">Design · Part 1</p><h2 id="why-h">Why we built it</h2><div class="rule"></div></div>
+        <p class="intro">People who take several tablets a day, especially older people, often miss a dose or take it late. A phone notification is easy to swipe away. A box that sits beside the medicine and keeps beeping until someone presses a button is much harder to ignore.</p>
+        <div class="numbers">
+          <div class="number"><b>0</b><span>screens on the box</span></div>
+          <div class="number"><b>3</b><span>ESP32 pins used</span></div>
+          <div class="number"><b>98.66 g</b><span>PLA in the enclosure</span></div>
+          <div class="number"><b>1 h 38 m</b><span>to print on the A1 mini</span></div>
+        </div>
+        <p>Our first idea put a small display on the box. We dropped it: a display and keypad make the device bigger and fiddly to use, and everyone already carries a phone with a far better screen. So the ESP32 creates its own Wi-Fi hotspot and serves a tiny web page. No app, no router and no internet connection are needed.</p>
+        <div class="options">
+          <article class="option chosen">
+            <span class="badge">Our choice</span>
+            <h3>Option A · ESP32 only</h3>
+            <p class="sub">The phone connects to the box's own Wi-Fi</p>
+            <ul class="ticks">
+              <li class="y">Set the reminder from the phone</li>
+              <li class="y">Silence the buzzer from the phone</li>
+              <li class="y">Works with no internet at all</li>
+              <li class="y">One board, no SIM card, lowest cost</li>
+              <li class="n">Cannot send an SMS or make a call</li>
+            </ul>
+          </article>
+          <article class="option">
+            <h3>Option B · ESP32 + GSM</h3>
+            <p class="sub">Adds a SIM800L mobile-network module</p>
+            <ul class="ticks">
+              <li class="y">Everything in option A</li>
+              <li class="y">SMS alerts to family</li>
+              <li class="y">Emergency calls, with SIM and coverage</li>
+              <li class="n">Needs a SIM and a supply that handles about 2 A peaks</li>
+              <li class="n">More parts, more cost, more to go wrong</li>
+            </ul>
+          </article>
+        </div>
+        <p class="pull"><small>Our test question</small>Can a box with no screen, set up only from a phone browser, beep reliably at the set time and stop, or raise an alert, with a single button press?</p>
+      </div>
+    </section>
+<section class="chapter" id="glance" aria-labelledby="glance-h">
+      <div class="wrap">
+        <div class="chapter-head"><p class="kicker">Design · Part 2</p><h2 id="glance-h">System at a glance</h2><div class="rule"></div></div>
+        <p class="intro">Switch the box on and it starts a hotspot named <code>MedicineAlarm</code>. Join it from your phone and open <code>http://192.168.4.1</code>. There you send the phone's current time to the box, then type the medicine name and the daily reminder time. The ESP32 compares its clock with the reminder in every loop and pulses the buzzer when they match.</p>
+        <figure class="panel">
+          <div class="panel-scroll" tabindex="0" role="region" aria-label="System diagram, scroll sideways on small screens"><svg viewBox="0 0 900 270" role="img" aria-labelledby="fl-t fl-d">
+  <title id="fl-t">System at a glance</title>
+  <desc id="fl-d">The phone joins the ESP32's own Wi-Fi access point and opens 192.168.4.1. The ESP32 drives the buzzer on GPIO 25 and reads the stop button on GPIO 26 and the emergency button on GPIO 27. It runs from USB 5 V. A GSM module for SMS alerts is a possible future addition.</desc>
+  <defs>
+    <marker id="fa" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="svg-arrow"></path></marker>
+  </defs>
+  <rect x="10" y="70" width="170" height="100" rx="18" class="svg-node"></rect>
+  <rect x="78" y="86" width="34" height="56" rx="7" fill="none" stroke="currentColor" class="svg-flow"></rect>
+  <text x="95" y="160" text-anchor="middle" class="svg-h">Your phone</text>
+  <path d="M184 120 H254" class="svg-wifi"></path>
+  <rect x="258" y="96" width="150" height="48" rx="24" class="svg-node"></rect>
+  <text x="333" y="117" text-anchor="middle" class="svg-n">Wi-Fi hotspot</text>
+  <text x="333" y="134" text-anchor="middle" class="svg-t">192.168.4.1</text>
+  <path d="M410 120 H452" class="svg-flow" marker-end="url(#fa)"></path>
+  <rect x="456" y="60" width="190" height="120" rx="18" class="svg-node-main"></rect>
+  <text x="551" y="98" text-anchor="middle" class="svg-h">ESP32</text>
+  <text x="551" y="120" text-anchor="middle" class="svg-t">web page · clock</text>
+  <text x="551" y="138" text-anchor="middle" class="svg-t">schedule · buttons</text>
+  <rect x="486" y="208" width="130" height="40" rx="20" class="svg-node"></rect>
+  <text x="551" y="233" text-anchor="middle" class="svg-n">USB 5 V</text>
+  <path d="M551 206 V184" class="svg-flow" marker-end="url(#fa)"></path>
+  <rect x="700" y="20" width="190" height="56" rx="28" class="svg-node-red"></rect>
+  <text x="795" y="45" text-anchor="middle" class="svg-h">Buzzer</text>
+  <text x="795" y="63" text-anchor="middle" class="svg-m">GPIO 25</text>
+  <rect x="700" y="94" width="190" height="56" rx="28" class="svg-node"></rect>
+  <text x="795" y="119" text-anchor="middle" class="svg-h">Stop button</text>
+  <text x="795" y="137" text-anchor="middle" class="svg-n">GPIO 26</text>
+  <rect x="700" y="168" width="190" height="56" rx="28" class="svg-node"></rect>
+  <text x="795" y="193" text-anchor="middle" class="svg-h">Emergency button</text>
+  <text x="795" y="211" text-anchor="middle" class="svg-n">GPIO 27</text>
+  <path d="M648 100 C672 100 672 48 696 48" class="svg-flow-red" marker-end="url(#fa)"></path>
+  <path d="M696 122 H648" class="svg-flow" marker-end="url(#fa)"></path>
+  <path d="M696 196 C672 196 672 146 648 146" class="svg-flow" marker-end="url(#fa)"></path>
+  <rect x="10" y="208" width="300" height="44" rx="22" class="svg-node-dash"></rect>
+  <text x="160" y="235" text-anchor="middle" class="svg-t">Later, maybe: GSM module for SMS alerts</text>
+</svg></div>
+          <figcaption class="caption">Arrows show which way the signals go. The GSM block is only an idea for later and is not built.</figcaption>
+        </figure>
+        <div class="note red">
+          <h3>A reminder, not a medical device</h3>
+          <p>The box helps people remember a dose. It does not dispense or check medicine. Always follow a doctor's instructions, and never rely on this prototype as the only reminder.</p>
+        </div>
+      </div>
+    </section>
+<section class="chapter" id="parts" aria-labelledby="parts-h">
+      <div class="wrap">
+        <div class="chapter-head"><p class="kicker">Design · Part 3</p><h2 id="parts-h">Parts list</h2><div class="rule"></div></div>
+        <p class="intro">Everything inside the box. The LCD, OLED and keypad from the first concept are gone. More notes are in <a href="docs/bill-of-materials.md">docs/bill-of-materials.md</a>.</p>
+        <div class="table-scroll">
+          <table class="table">
+            <thead><tr><th scope="col">Qty</th><th scope="col">Part</th><th scope="col">Job in the device</th><th scope="col">Note</th></tr></thead>
+            <tbody>
+              <tr><td class="qty">1</td><td><b>ESP32 DevKit V1</b></td><td>Hotspot, web page, clock, buzzer control</td><td>30-pin board, programmed from the Arduino IDE</td></tr>
+              <tr><td class="qty">1</td><td><b>Active buzzer</b></td><td>Beeps when a dose is due</td><td>3.3 V and low current, otherwise use a transistor</td></tr>
+              <tr><td class="qty">2</td><td><b>Tactile push buttons</b></td><td>Stop the alarm / raise an alert</td><td>6 × 6 mm; internal pull-ups, so no resistors</td></tr>
+              <tr><td class="qty">1</td><td><b>Wires</b></td><td>Connections</td><td>Breadboard first, then soldered inside the box</td></tr>
+              <tr><td class="qty">1</td><td><b>USB cable + 5 V adapter</b></td><td>Power and programming</td><td>A battery pack can come later</td></tr>
+              <tr><td class="qty">1</td><td><b>Printed enclosure</b></td><td>Box, inner plate, lid</td><td>White PLA, Bambu Lab A1 mini</td></tr>
+              <tr class="later"><td class="qty">opt.</td><td>DS3231 clock module</td><td>Keeps time through a power cut</td><td>Planned upgrade</td></tr>
+              <tr class="later"><td class="qty">opt.</td><td>SIM800L GSM module</td><td>SMS or call alerts</td><td>Needs its own supply for about 2 A peaks</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+<section class="chapter" id="circuit" aria-labelledby="circuit-h">
+      <div class="wrap">
+        <div class="chapter-head"><p class="kicker">Design · Part 4</p><h2 id="circuit-h">Circuit</h2><div class="rule"></div></div>
+        <div class="two">
+          <figure class="panel" style="margin:0">
+            <svg viewBox="60 22 470 446" role="img" aria-labelledby="pin-t pin-d">
+  <title id="pin-t">ESP32 DevKit V1 pins used by the medicine reminder</title>
+  <desc id="pin-d">30-pin ESP32 DevKit V1 seen from the top with the USB port at the bottom. D25 drives the buzzer, D26 reads the stop button, D27 reads the emergency button, and the GND pin on the same header is the common return. All other pins are unused.</desc>
+  <rect x="226" y="30" width="188" height="420" rx="12" class="svg-board"></rect>
+  <rect x="290" y="38" width="60" height="118" rx="4" class="svg-chip"></rect>
+  <path d="M298 48 h44 M298 58 h44 M298 68 h44" stroke="#8b939f" stroke-width="2"></path>
+  <text x="320" y="118" text-anchor="middle" style="font:700 10px Consolas,monospace;fill:#4b5563">ESP32</text>
+  <rect x="300" y="438" width="40" height="22" rx="3" class="svg-usb"></rect>
+  <circle cx="244" cy="78" r="6" class="svg-pin"></circle><text x="256" y="82" class="svg-pinlabel">EN</text><circle cx="244" cy="103" r="6" class="svg-pin"></circle><text x="256" y="107" class="svg-pinlabel">VP</text><circle cx="244" cy="128" r="6" class="svg-pin"></circle><text x="256" y="132" class="svg-pinlabel">VN</text><circle cx="244" cy="153" r="6" class="svg-pin"></circle><text x="256" y="157" class="svg-pinlabel">D34</text><circle cx="244" cy="178" r="6" class="svg-pin"></circle><text x="256" y="182" class="svg-pinlabel">D35</text><circle cx="244" cy="203" r="6" class="svg-pin"></circle><text x="256" y="207" class="svg-pinlabel">D32</text><circle cx="244" cy="228" r="6" class="svg-pin"></circle><text x="256" y="232" class="svg-pinlabel">D33</text><circle cx="244" cy="253" r="6" class="svg-pin-on"></circle><text x="256" y="257" class="svg-pinlabel">D25</text><path d="M238 253 H200" class="svg-flow-red"></path><text x="194" y="257" text-anchor="end" class="svg-m">Buzzer (+)</text><circle cx="244" cy="278" r="6" class="svg-pin-on"></circle><text x="256" y="282" class="svg-pinlabel">D26</text><path d="M238 278 H200" class="svg-flow-red"></path><text x="194" y="282" text-anchor="end" class="svg-m">Stop button</text><circle cx="244" cy="303" r="6" class="svg-pin-on"></circle><text x="256" y="307" class="svg-pinlabel">D27</text><path d="M238 303 H200" class="svg-flow-red"></path><text x="194" y="307" text-anchor="end" class="svg-m">Emergency button</text><circle cx="244" cy="328" r="6" class="svg-pin"></circle><text x="256" y="332" class="svg-pinlabel">D14</text><circle cx="244" cy="353" r="6" class="svg-pin"></circle><text x="256" y="357" class="svg-pinlabel">D12</text><circle cx="244" cy="378" r="6" class="svg-pin"></circle><text x="256" y="382" class="svg-pinlabel">D13</text><circle cx="244" cy="403" r="6" class="svg-pin-on"></circle><text x="256" y="407" class="svg-pinlabel">GND</text><path d="M238 403 H200" class="svg-flow-red"></path><text x="194" y="407" text-anchor="end" class="svg-m">GND (common)</text><circle cx="244" cy="428" r="6" class="svg-pin"></circle><text x="256" y="432" class="svg-pinlabel">VIN</text><circle cx="396" cy="78" r="6" class="svg-pin"></circle><text x="384" y="82" text-anchor="end" class="svg-pinlabel">D23</text><circle cx="396" cy="103" r="6" class="svg-pin"></circle><text x="384" y="107" text-anchor="end" class="svg-pinlabel">D22</text><circle cx="396" cy="128" r="6" class="svg-pin"></circle><text x="384" y="132" text-anchor="end" class="svg-pinlabel">TX0</text><circle cx="396" cy="153" r="6" class="svg-pin"></circle><text x="384" y="157" text-anchor="end" class="svg-pinlabel">RX0</text><circle cx="396" cy="178" r="6" class="svg-pin"></circle><text x="384" y="182" text-anchor="end" class="svg-pinlabel">D21</text><circle cx="396" cy="203" r="6" class="svg-pin"></circle><text x="384" y="207" text-anchor="end" class="svg-pinlabel">D19</text><circle cx="396" cy="228" r="6" class="svg-pin"></circle><text x="384" y="232" text-anchor="end" class="svg-pinlabel">D18</text><circle cx="396" cy="253" r="6" class="svg-pin"></circle><text x="384" y="257" text-anchor="end" class="svg-pinlabel">D5</text><circle cx="396" cy="278" r="6" class="svg-pin"></circle><text x="384" y="282" text-anchor="end" class="svg-pinlabel">TX2</text><circle cx="396" cy="303" r="6" class="svg-pin"></circle><text x="384" y="307" text-anchor="end" class="svg-pinlabel">RX2</text><circle cx="396" cy="328" r="6" class="svg-pin"></circle><text x="384" y="332" text-anchor="end" class="svg-pinlabel">D4</text><circle cx="396" cy="353" r="6" class="svg-pin"></circle><text x="384" y="357" text-anchor="end" class="svg-pinlabel">D2</text><circle cx="396" cy="378" r="6" class="svg-pin"></circle><text x="384" y="382" text-anchor="end" class="svg-pinlabel">D15</text><circle cx="396" cy="403" r="6" class="svg-pin"></circle><text x="384" y="407" text-anchor="end" class="svg-pinlabel">GND</text><circle cx="396" cy="428" r="6" class="svg-pin"></circle><text x="384" y="432" text-anchor="end" class="svg-pinlabel">3V3</text>
+  <path d="M342 449 C380 470 420 470 440 462" class="svg-flow"></path>
+  <text x="446" y="466" class="svg-n">USB 5 V</text>
+</svg>
+            <figcaption class="caption">Pin positions are for the common 30-pin DevKit V1. Always check the labels printed on your own board.</figcaption>
+          </figure>
+          <div>
+            <ul class="pinlist">
+              <li><b>GPIO 25</b><span><strong>Buzzer +</strong>Pulsed 400 ms on and 400 ms off while the alarm rings.</span></li>
+              <li><b>GPIO 26</b><span><strong>Stop button</strong>Connects to GND when pressed and reads <code>LOW</code> through the internal pull-up.</span></li>
+              <li><b>GPIO 27</b><span><strong>Emergency button</strong>Wired the same way; a press sets the alert flag.</span></li>
+              <li><b>GND</b><span><strong>Common return</strong>For the buzzer (−) and one side of each button.</span></li>
+              <li><b>USB</b><span><strong>5 V power</strong>Also used to upload the firmware.</span></li>
+            </ul>
+            <div class="note">
+              <h3>Mind the pin current</h3>
+              <p>An ESP32 pin should supply only about 20 mA. If your buzzer draws more, switch it through a small NPN transistor instead of connecting it straight to the pin.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="pager" aria-label="Previous and next page">
+    <a class="prev" href="index.html"><small>← Previous</small><b>Home</b></a>
+    <a class="next" href="build.html"><small>Next →</small><b>Build</b></a>
+  </nav>
+
+  <footer class="footer">
+    <span>Smart Medicine Reminder · Group No. 2 · Sanjivani University Makerspace</span>
+    <span>Siddharth Pund's edition · <a href="https://github.com/siddharth007-ai/Smart-Medicine-Reminder">source on GitHub</a></span>
+  </footer>
+
+  <nav class="tabbar" aria-label="Pages">
+    <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+    <a href="design.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg>Design</a>
+    <a href="build.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>Build</a>
+    <a href="code.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5.5l-3 13"/></svg>Code</a>
+    <a href="testing.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9"/></svg>Testing</a>
+    <a href="team.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.5A6.5 6.5 0 0 1 21.5 20"/></svg>Team</a>
+  </nav>
+
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button class="lb-x" type="button" aria-label="Close">×</button>
+    <button class="lb-l" type="button" aria-label="Previous photo">‹</button>
+    <figure><img alt=""><figcaption></figcaption></figure>
+    <button class="lb-r" type="button" aria-label="Next photo">›</button>
+  </div>
+</body>
+</html>

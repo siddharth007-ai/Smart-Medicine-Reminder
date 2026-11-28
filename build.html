@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ee">
+  <title>Build · Smart Medicine Reminder | Group No. 2</title>
+  <meta name="description" content="The SOLIDWORKS enclosure in 3D, printing on the Bambu Lab A1 mini, the build log and our photos and video.">
+  <link rel="canonical" href="https://siddharth007-ai.github.io/Smart-Medicine-Reminder/build.html">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://siddharth007-ai.github.io/Smart-Medicine-Reminder/build.html">
+  <meta property="og:title" content="Build · Smart Medicine Reminder | Group No. 2">
+  <meta property="og:description" content="The SOLIDWORKS enclosure in 3D, printing on the Bambu Lab A1 mini, the build log and our photos and video.">
+  <meta property="og:image" content="https://siddharth007-ai.github.io/Smart-Medicine-Reminder/media/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+    try {
+      var saved = localStorage.getItem("smr-theme");
+      if (saved === "dark" || saved === "light") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="./assets/css/site.css">
+  <script defer src="./assets/js/site.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./assets/vendor/three/build/three.module.min.js",
+        "three/addons/": "./assets/vendor/three/addons/"
+      }
+    }
+  </script>
+  <script type="module" src="./assets/js/viewer.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-mark" aria-hidden="true">Rx</span>
+        <span><b>Smart Medicine Reminder</b><small>Group No. 2 · Sanjivani University</small></span>
+      </a>
+      <nav class="menu" aria-label="Pages">
+        <a href="index.html">Home</a>
+        <a href="design.html">Design</a>
+        <a href="build.html" aria-current="page">Build</a>
+        <a href="code.html">Code</a>
+        <a href="testing.html">Testing</a>
+        <a href="team.html">Team</a>
+      </nav>
+      <div class="mast-actions">
+        <button class="pill-button" id="theme" type="button">Dark mode</button>
+        <a class="pill-button gh" href="https://github.com/siddharth007-ai/Smart-Medicine-Reminder">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="crumbs"><a href="index.html">Home</a> / Build</p>
+        <h1>How we <em>built</em> it</h1>
+        <p class="lead">From a SOLIDWORKS model to a PLA box printed on the Makerspace's Bambu Lab A1 mini, step by step.</p>
+        <nav class="jump" aria-label="On this page">
+        <a href="#enclosure"><span>1</span>Enclosure</a>
+        <a href="#fabrication"><span>2</span>Printing</a>
+        <a href="#log"><span>3</span>Build log</a>
+        <a href="#media"><span>4</span>Photos and video</a>
+        </nav>
+      </div>
+    </section>
+<section class="chapter" id="enclosure" aria-labelledby="enclosure-h">
+      <div class="wrap">
+        <div class="chapter-head"><p class="kicker">Build · Part 1</p><h2 id="enclosure-h">Enclosure design</h2><div class="rule"></div></div>
+        <p class="intro">We modelled the enclosure in SOLIDWORKS as three parts: an open-top box, an inner plate that sits inside it, and a flat lid. Drag the model below to look around it.</p>
+        <div class="two">
+          <div>
+            <div class="viewer" id="viewer" data-stl="cad/medalarm-enclosure-assembly.stl">
+              <span class="viewer-tag">SOLIDWORKS model</span>
+              <img src="cad/medalarm-enclosure-assembly.png" alt="SOLIDWORKS isometric view of the enclosure: open-top square box with the inner plate inside and the flat lid swung open">
+            </div>
+            <div class="viewer-tools">
+              <button class="small-btn" type="button" id="viewer-reset">Reset view</button>
+              <button class="small-btn" type="button" id="viewer-spin" aria-pressed="true">Auto-rotate: on</button>
+              <a class="small-btn" href="cad/medalarm-enclosure-assembly.step" download>Download STEP</a>
+              <a class="small-btn" href="https://github.com/siddharth007-ai/Smart-Medicine-Reminder/tree/main/cad">All CAD files</a>
+            </div>
+            <p class="viewer-hint" id="viewer-hint">Drag to rotate, scroll or pinch to zoom. If 3D cannot load, the SOLIDWORKS render is shown instead.</p>
+          </div>
+          <div>
+            <div class="dims">
+              <div class="dim"><b>100 × 100 × 103 mm</b>Box (Part1), open top</div>
+              <div class="dim"><b>97 × 97 × 3 mm</b>Inner plate (Part2)</div>
+              <div class="dim"><b>100 × 100 × 3 mm</b>Lid (Part3)</div>
+            </div>
+            <p>The box is sized for the ESP32, the buzzer and the wiring, with space for a USB cable. The lid has holes for the wires to the buttons and buzzer. The model shows the lid swung open so you can see inside.</p>
+            <p>Files in the repository: native SOLIDWORKS parts and assembly, a STEP file for other CAD programs, and STL files for slicing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+<section class="chapter" id="fabrication" aria-labelledby="fab-h">
+      <div class="wrap">
+        <div class="chapter-head"><p class="kicker">Build · Part 2</p><h2 id="fab-h">Printing on the Bambu Lab A1 mini</h2><div class="rule"></div></div>
+        <p class="intro">We sliced the parts in Bambu Studio on a Makerspace computer and sent the job to the A1 mini over the local network. These values are copied from the slicer's result screen.</p>
+        <div class="tiles">
+          <div class="tile hl"><small>Printer</small><b>Bambu Lab A1 mini</b></div>
+          <div class="tile"><small>Nozzle</small><b>0.4 mm · standard flow</b></div>
+          <div class="tile"><small>Filament</small><b>PLA Basic, white</b></div>
+          <div class="tile"><small>Profile</small><b>0.28 mm Extra Draft</b></div>
+          <div class="tile"><small>Plate</small><b>Textured PEI</b></div>
+          <div class="tile"><small>Adhesion</small><b>5 mm outer brim</b></div>
+          <div class="tile"><small>Prime tower</small><b>On</b></div>
+          <div class="tile"><small>Bed levelling / flow cal.</small><b>On / On</b></div>
+          <div class="tile hl"><small>Filament used</small><b>32.56 m · 98.66 g</b></div>
+          <div class="tile hl"><small>Time</small><b>1 h 27 m print · 1 h 38 m total</b></div>
+        </div>
+        <div class="two">
+          <figure class="panel" style="margin:0;padding:0;overflow:hidden">
+            <button class="zoom" type="button" data-zoom="media/photos/bambu-studio-send-print-job.jpg" data-caption="Bambu Studio 'Send print job' window: A1 mini, PLA, 1 h 38 m, 98.66 g.">
+              <img src="media/photos/bambu-studio-send-print-job.jpg" loading="lazy" alt="Bambu Studio send print job window for the enclosure on the A1 mini">
+            </button>
+          </figure>
+          <div>
+            <h3>Why we chose these settings</h3>
+            <p>The box hides electronics, so a smooth finish did not matter. The 0.28 mm Extra Draft profile prints much faster than the default. A 5 mm brim keeps the thin, tall walls from lifting off the textured plate.</p>
+            <p>The printer heats up, levels the bed and calibrates the flow automatically before the first layer.</p>
+          </div>
+        </div>
+        <details class="more">
+          <summary>Printer data sheet (manufacturer figures)</summary>
+          <div class="more-body">
+            <div class="table-scroll" style="margin:0">
+              <table class="table">
+                <tbody>
+                  <tr><th scope="row">Technology</th><td>FDM, bed-slinger</td><th scope="row">Build volume</th><td>180 × 180 × 180 mm</td></tr>
+                  <tr><th scope="row">Hot end</th><td>All-metal, up to 300 °C</td><th scope="row">Bed</th><td>Up to 80 °C</td></tr>
+                  <tr><th scope="row">Nozzles</th><td>0.4 mm (used); 0.2, 0.6, 0.8 mm</td><th scope="row">Filament</th><td>1.75 mm</td></tr>
+                  <tr><th scope="row">Max speed</th><td>500 mm/s</td><th scope="row">Max acceleration</th><td>10,000 mm/s²</td></tr>
+                  <tr><th scope="row">Good materials</th><td>PLA (used), PETG, TPU, PVA</td><th scope="row">Not recommended</th><td>ABS, ASA, PC, PA, fibre-filled</td></tr>
+                  <tr><th scope="row">Screen</th><td>2.4-inch touchscreen</td><th scope="row">Connection</th><td>Wi-Fi, microSD</td></tr>
+                  <tr><th scope="row">Power</th><td>100–240 V AC, 150 W max</td><th scope="row">Size, weight</th><td>347 × 315 × 365 mm, 5.5 kg</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="caption">Source: <a href="https://bambulab.com/en-us/a1-mini/tech-specs">Bambu Lab A1 mini technical specifications</a>. These are the maker's figures; we did not measure them.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+<section class="chapter" id="log" aria-labelledby="log-h">
+      <div class="wrap">
+        <div class="chapter-head"><p class="kicker">Build · Part 3</p><h2 id="log-h">Build log</h2><div class="rule"></div></div>
+        <p class="log-hint">Scroll sideways to see each step. Click a photo to enlarge it.</p>
+        <div class="log" tabindex="0" role="region" aria-label="Build log, scroll sideways">
+          <article class="log-card">
+            <div class="log-img"><span class="log-icon" aria-hidden="true">Rx</span></div>
+            <div class="log-body"><span class="log-step">STEP 1</span> <span class="status-chip chip-ok">Done</span><h3>Removed the screen</h3><p>Moved every setting to a phone web page and chose ESP32-only control over a GSM version.</p></div>
+          </article>
+          <article class="log-card">
+            <div class="log-img"><button class="zoom" type="button" data-zoom="cad/medalarm-enclosure-assembly.png" data-caption="SOLIDWORKS assembly: box, inner plate and lid."><img src="cad/medalarm-enclosure-assembly.png" loading="lazy" alt="SOLIDWORKS model of the enclosure"></button></div>
+            <div class="log-body"><span class="log-step">STEP 2</span> <span class="status-chip chip-ok">Done</span><h3>Modelled the box</h3><p>Box, inner plate and lid as three SOLIDWORKS parts, exported to STEP and STL.</p></div>
+          </article>
+          <article class="log-card">
+            <div class="log-img"><button class="zoom" type="button" data-zoom="media/photos/slicing-in-bambu-studio-1.jpg" data-caption="Slicing the enclosure in Bambu Studio with our mentor."><img src="media/photos/slicing-in-bambu-studio-1.jpg" loading="lazy" alt="Student slicing the enclosure while a mentor watches"></button></div>
+            <div class="log-body"><span class="log-step">STEP 3</span> <span class="status-chip chip-ok">Done</span><h3>Sliced with our mentor</h3><p>Set up the print in Bambu Studio at the Makerspace with the Extra Draft profile.</p></div>
+          </article>
+          <article class="log-card">
+            <div class="log-img"><button class="zoom" type="button" data-zoom="media/photos/bambu-a1-mini-printing-screen.jpg" data-caption="A1 mini screen at the start of the job: 0 %, about 1 h 38 m to go."><img src="media/photos/bambu-a1-mini-printing-screen.jpg" loading="lazy" alt="A1 mini touchscreen at 0 percent, 1 hour 38 minutes remaining"></button></div>
+            <div class="log-body"><span class="log-step">STEP 4</span> <span class="status-chip chip-ok">Done</span><h3>Printed on the A1 mini</h3><p>The nozzle was heating (101 °C shown) at the start. The box and lid came out clean in white PLA.</p></div>
+          </article>
+          <article class="log-card">
+            <div class="log-img"><span class="log-icon" aria-hidden="true">⚡</span></div>
+            <div class="log-body"><span class="log-step">STEP 5</span> <span class="status-chip chip-ok">Done</span><h3>Wired and soldered</h3><p>Soldered the leads and routed them into the box, through holes in the lid.</p></div>
+          </article>
+          <article class="log-card">
+            <div class="log-img"><span class="log-icon" aria-hidden="true">{ }</span></div>
+            <div class="log-body"><span class="log-step">STEP 6</span> <span class="status-chip chip-wait">In progress</span><h3>Firmware and phone tests</h3><p>Uploading the sketch, joining the hotspot and setting the first reminders.</p></div>
+          </article>
+          <article class="log-card">
+            <div class="log-img"><span class="log-icon" aria-hidden="true">✓</span></div>
+            <div class="log-body"><span class="log-step">STEP 7</span> <span class="status-chip chip-plan">Next</span><h3>Publish results</h3><p>Run the checks on the <a href="testing.html">Testing page</a> and post the measured numbers.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+<section class="chapter" id="media" aria-labelledby="media-h">
+      <div class="wrap">
+        <div class="chapter-head"><p class="kicker">Build · Part 4</p><h2 id="media-h">Media</h2><div class="rule"></div></div>
+        <p class="intro">Real photos and video from our build, only resized for the web. Click a photo to view it full size, and use the arrow keys to browse.</p>
+        <div class="wall">
+          <figure><video src="media/videos/medalarm-project-video.mp4" poster="media/posters/medalarm-project-video.jpg" controls muted playsinline preload="none"></video><figcaption><b>Project video</b>21 s, from slicing to the finished box</figcaption></figure>
+          <figure><button class="zoom" type="button" data-zoom="media/photos/bambu-a1-mini-printing-screen.jpg" data-caption="Bambu Lab A1 mini at the start of the print."><img src="media/photos/bambu-a1-mini-printing-screen.jpg" loading="lazy" alt="A1 mini screen"></button><figcaption><b>A1 mini screen</b>Job starting, about 1 h 38 m to go</figcaption></figure>
+          <figure><button class="zoom" type="button" data-zoom="media/photos/slicing-in-bambu-studio-1.jpg" data-caption="Slicing with our mentor in Bambu Studio."><img src="media/photos/slicing-in-bambu-studio-1.jpg" loading="lazy" alt="Slicing with our mentor"></button><figcaption><b>With our mentor</b>Setting up the slice</figcaption></figure>
+          <figure><button class="zoom" type="button" data-zoom="cad/medalarm-enclosure-assembly.png" data-caption="SOLIDWORKS assembly: box, inner plate and lid."><img src="cad/medalarm-enclosure-assembly.png" loading="lazy" alt="SOLIDWORKS enclosure model"></button><figcaption><b>SOLIDWORKS model</b>Box, inner plate and lid</figcaption></figure>
+          <figure><button class="zoom" type="button" data-zoom="media/photos/slicing-in-bambu-studio-2.jpg" data-caption="At the Makerspace computers, preparing the print."><img src="media/photos/slicing-in-bambu-studio-2.jpg" loading="lazy" alt="Students at the Makerspace computers"></button><figcaption><b>Makerspace</b>Preparing the print</figcaption></figure>
+          <figure><button class="zoom" type="button" data-zoom="media/photos/bambu-studio-send-print-job.jpg" data-caption="Send print job: A1 mini, PLA, 98.66 g."><img src="media/photos/bambu-studio-send-print-job.jpg" loading="lazy" alt="Send print job window"></button><figcaption><b>Sending the job</b>98.66 g of PLA, 0.4 mm nozzle</figcaption></figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="pager" aria-label="Previous and next page">
+    <a class="prev" href="design.html"><small>← Previous</small><b>Design</b></a>
+    <a class="next" href="code.html"><small>Next →</small><b>Code</b></a>
+  </nav>
+
+  <footer class="footer">
+    <span>Smart Medicine Reminder · Group No. 2 · Sanjivani University Makerspace</span>
+    <span>Siddharth Pund's edition · <a href="https://github.com/siddharth007-ai/Smart-Medicine-Reminder">source on GitHub</a></span>
+  </footer>
+
+  <nav class="tabbar" aria-label="Pages">
+    <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+    <a href="design.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg>Design</a>
+    <a href="build.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>Build</a>
+    <a href="code.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5.5l-3 13"/></svg>Code</a>
+    <a href="testing.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9"/></svg>Testing</a>
+    <a href="team.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.5A6.5 6.5 0 0 1 21.5 20"/></svg>Team</a>
+  </nav>
+
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button class="lb-x" type="button" aria-label="Close">×</button>
+    <button class="lb-l" type="button" aria-label="Previous photo">‹</button>
+    <figure><img alt=""><figcaption></figcaption></figure>
+    <button class="lb-r" type="button" aria-label="Next photo">›</button>
+  </div>
+</body>
+</html>
