@@ -1,0 +1,418 @@
+% MedAlarm project poster - 36 x 24 in (91.44 x 60.96 cm), landscape.
+%
+% Layout: "stanford_beamer_poster" template by Sanha Cheong
+% (https://github.com/sanhacheong/stanford_beamer_poster), MIT License - see
+% LICENSE-template.txt in this folder. Unofficial template, not endorsed by
+% Stanford University; the template's Stanford logos are not used.
+%
+% Build from this folder (needs the photos in ../img and ../../cad):
+%   tectonic MedAlarm_Poster.tex            (XeLaTeX, downloads packages itself)
+%   or  pdflatex MedAlarm_Poster.tex        (TeX Live / MiKTeX, run twice)
+% then copy MedAlarm_Poster.pdf to ../MedAlarm_Poster.pdf
+\documentclass[final]{beamer}
+
+\usepackage[orientation=landscape, scale=0.82, size=custom, height=60.96, width=91.44]{beamerposter}
+\usetheme{confposter}
+	\setbeamercolor{block title}{fg=cardinalred, bg=white}
+	\setbeamercolor{block body}{fg=black, bg=white}
+	\setbeamercolor{block alerted title}{fg=white, bg=cardinalred}
+	\setbeamercolor{block alerted body}{fg=Black, bg=cloud}
+
+\usepackage{iftex}
+\ifPDFTeX
+	\usepackage[utf8]{inputenc}
+\fi
+\usepackage[english]{babel}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{amsmath, amssymb}
+\usepackage{textcomp}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc}
+\usepackage{circuitikz}
+\usepackage{qrcode}
+
+\graphicspath{{../img/}{../../cad/}}
+
+% MedAlarm colours, next to the template's Stanford palette
+\definecolor{maTeal}{HTML}{176B62}   % button colour of the ESP32 web page (firmware)
+\definecolor{maGreen}{HTML}{0F8A62}  % project website accent
+\definecolor{maRed}{HTML}{C62828}    % emergency
+\definecolor{maAmber}{HTML}{A86B00}  % in progress
+\definecolor{maInk}{HTML}{172033}    % text colour of the ESP32 web page
+\definecolor{maPage}{HTML}{F1F5F9}   % background of the ESP32 web page
+\definecolor{maBadge}{HTML}{0D1117}  % project icon (assets/favicon.svg)
+\definecolor{maBadgeInk}{HTML}{3FD6A0}
+
+% layout: separator + 4 columns
+\newlength{\sepwid}\setlength{\sepwid}{0.01\paperwidth}
+\newlength{\firstcolwid}\setlength{\firstcolwid}{0.22\paperwidth}
+\newlength{\secondcolwid}\setlength{\secondcolwid}{0.28\paperwidth}
+\newlength{\thirdcolwid}\setlength{\thirdcolwid}{0.22\paperwidth}
+\newlength{\lastcolwid}\setlength{\lastcolwid}{0.23\paperwidth}
+\setlength{\topmargin}{-0.5in}
+
+\addtobeamertemplate{block end}{}{\vspace*{0.15em}}
+\addtobeamertemplate{block alerted end}{}{\vspace*{0.15em}}
+
+\newcommand{\HUGE}{\fontsize{62}{70}\selectfont}
+\newcommand{\emphg}[1]{\textcolor{maTeal}{\textbf{#1}}}
+\newcommand{\emphr}[1]{\textcolor{cardinalred}{\textbf{#1}}}
+\newcommand{\done}{\textcolor{maGreen}{\boldmath$\checkmark$}}
+\newcommand{\pending}{\textcolor{maAmber}{\boldmath$\circlearrowright$}}
+\newcommand{\x}{\ensuremath{\times}}
+\newcommand{\siteurl}{https://pranavshelke-77.github.io/Smart-Medicine-Reminder/}
+
+% photo tile with caption below: \tile{width}{file}{caption}
+\newcommand{\tile}[3]{\begin{minipage}[t]{#1}\centering\includegraphics[width=\linewidth]{#2}\\[0.15em]{\footnotesize #3}\end{minipage}}
+
+% project icon, redrawn from assets/favicon.svg (64-unit square -> 5.6 cm)
+\newcommand{\medalarmbadge}{%
+	\begin{tikzpicture}[x=1cm, y=1cm]
+		\fill[maBadge, rounded corners=1.22cm] (0,0) rectangle (5.6,5.6);
+		\draw[maBadgeInk, line width=0.35cm, rounded corners=0.88cm] (0.525,0.525) rectangle (5.075,5.075);
+		\node[anchor=base, inner sep=0, text=maBadgeInk, font=\sffamily\bfseries\fontsize{55}{55}\selectfont] at (2.8,2.01) {MA};
+	\end{tikzpicture}}
+
+% pieces of the phone page mock-up (coordinates in cm)
+\newcommand{\phonelabel}[2]{\node[anchor=west] at (0.8,#1) {#2};}
+\newcommand{\phoneinput}[2]{%
+	\draw[gray!55, fill=white, rounded corners=0.08cm, line width=0.8pt] (0.8,#1) rectangle (6.2,{#1-0.62});
+	\node[anchor=west, text=gray!70!black] at (0.98,{#1-0.31}) {#2};}
+\newcommand{\phonebutton}[2]{%
+	\fill[maTeal, rounded corners=0.1cm] (0.8,#1) rectangle (6.2,{#1-0.66});
+	\node[text=white, font=\sffamily\tiny\bfseries] at (3.5,{#1-0.33}) {#2};}
+
+% buzzer symbol for the wiring diagram: leads end at x = -1.2 and +1.2 on y = 0
+\tikzset{
+	buzzer symbol/.pic={
+		\draw (-1.2,0) -- (-0.45,0) -- (-0.45,0.3);
+		\draw (1.2,0) -- (0.45,0) -- (0.45,0.3);
+		\draw[fill=white] (-0.85,0.3) -- (0.85,0.3) arc[start angle=0, end angle=180, radius=0.85] -- cycle;
+		\node[font=\scriptsize\bfseries] at (0,0.62) {BZ};
+	}
+}
+
+% headline: template layout, rule sized to the paper; project icon and QR code in the corners
+\setbeamertemplate{headline}{
+ \leavevmode
+  \begin{columns}
+   \begin{column}{\linewidth}
+    \vskip1.0cm
+    \centering
+    {\color{cardinalred}\HUGE\textbf{\inserttitle}}\\[0.6ex]
+    {\color{coolgray}\Large\textbf{Makerspace \textperiodcentered\ Group No.~2 \textperiodcentered\ Sanjivani University}}\\[1.0ex]
+    {\Large\insertauthor}\\[0.7ex]
+    {\large\insertinstitute}
+    \vskip0.6cm
+   \end{column}
+  \end{columns}
+ \begin{center}{\color{cardinalred}\rule{\dimexpr\paperwidth-2in\relax}{0.3cm}}\end{center}
+ \vspace{0.1in}
+}
+\addtobeamertemplate{headline}{}{%
+ \begin{tikzpicture}[remember picture, overlay]
+  \node[anchor=north west, inner sep=0] at ($(current page.north west)+(2.54cm,-1.4cm)$) {\medalarmbadge};
+  \node[anchor=north east, inner sep=0, align=center] at ($(current page.north east)+(-2.54cm,-1.1cm)$)
+   {\qrcode[height=5.2cm]{\siteurl}\\[0.25cm]{\footnotesize\textbf{Scan: live site,}}\\{\footnotesize\textbf{3D model, docs}}};
+ \end{tikzpicture}}
+
+\title{MedAlarm --- Smart Medicine Reminder \& Emergency Alert System}
+\author{Siddharth Pund \textperiodcentered\ Pranav Shelke \textperiodcentered\ Vivek Jadhav \textperiodcentered\ Harshad Pagar}
+\institute{Project Guide: \textbf{Dr.~Kiran Wakchaure} \textperiodcentered\ FY B.Tech Mechanical Engineering, Sanjivani University}
+\date{}
+
+\begin{document}
+\begin{frame}[t]
+\begin{columns}[t]
+
+\begin{column}{\sepwid}\end{column}
+
+% ---------------- column 1: problem, idea, phone ----------------
+\begin{column}{\firstcolwid}
+
+\begin{alertblock}{Problem}
+Missed or late doses are common, especially for elderly people who take several medicines a day. Adherence to long-term therapy averages only about \emphr{50\,\%}, even in developed countries~[1].
+\begin{itemize}
+\item \textbf{Phone alarms} are easy to dismiss and forget.
+\item \textbf{A dedicated reminder} is easier to notice when it sits next to the medicine.
+\item \textbf{Our first concept} had a display and keypad on the box --- larger, more complex and more costly.
+\end{itemize}
+\end{alertblock}
+
+\begin{block}{Our idea: a screen-free reminder}
+MedAlarm is a small box built on an \emphg{ESP32} with \emphr{no screen and no keypad}. It makes its own Wi-Fi network and serves a web page, so the user's phone becomes its display and keyboard.
+\begin{itemize}
+\item \textbf{Any phone browser} sets the medicine, time and clock.
+\item \textbf{No app, router or internet} needed.
+\item \textbf{One press stops} the buzzer, on the box or phone.
+\item \textbf{Emergency button} raises an alert flag.
+\end{itemize}
+\end{block}
+
+\begin{block}{Using it from a phone}
+\begin{minipage}[t]{0.4\linewidth}\centering
+\vspace{0pt}
+\begin{tikzpicture}[x=1cm, y=1cm, every node/.style={inner sep=0, font=\sffamily\tiny, text=maInk}]
+	% phone body, screen, speaker, home bar
+	\fill[maInk, rounded corners=0.8cm] (0,0) rectangle (7.0,14.0);
+	\fill[maPage, rounded corners=0.4cm] (0.3,0.8) rectangle (6.7,13.2);
+	\fill[coolgray, rounded corners=0.1cm] (2.7,13.5) rectangle (4.3,13.7);
+	\fill[gray!60, rounded corners=0.1cm] (2.6,0.33) rectangle (4.4,0.48);
+	% status bar and page title
+	\node[anchor=west, font=\sffamily\tiny\bfseries] at (0.6,12.85) {MedicineAlarm};
+	\node[anchor=east] at (6.4,12.85) {192.168.4.1};
+	\node[anchor=west, font=\sffamily\scriptsize\bfseries] at (0.6,12.2) {Medicine Reminder};
+	% section 1: reminder
+	\fill[white, rounded corners=0.25cm] (0.55,8.05) rectangle (6.45,11.75);
+	\phonelabel{11.45}{Medicine name}
+	\phoneinput{11.15}{Paracetamol}
+	\phonelabel{10.2}{Reminder time}
+	\phoneinput{9.9}{09:00}
+	\phonebutton{9.0}{Save reminder}
+	% section 2: clock
+	\fill[white, rounded corners=0.25cm] (0.55,5.4) rectangle (6.45,7.8);
+	\phonelabel{7.5}{Current phone time (24 h)}
+	\phoneinput{7.2}{28-11-2026 08:59}
+	\phonebutton{6.3}{Set device time}
+	% section 3: status and alarm buttons
+	\fill[white, rounded corners=0.25cm] (0.55,1.1) rectangle (6.45,5.15);
+	\phonebutton{4.85}{Check status}
+	\phonebutton{3.9}{Stop buzzer}
+	\phonebutton{2.95}{Emergency alert}
+	\phonebutton{2.0}{Clear emergency}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.57\linewidth}
+\vspace{0pt}
+\begin{enumerate}
+\item Power the box from USB.
+\item Join Wi-Fi \texttt{MedicineAlarm} (change its default password).
+\item Open \texttt{192.168.4.1}.
+\item \emph{Set device time} from the phone.
+\item Save the medicine name and reminder time.
+\item When it beeps, press the stop button or \emph{Stop buzzer}.
+\end{enumerate}
+\vspace{0.3em}
+{\footnotesize Page drawn from the firmware's HTML; values are examples.}
+\end{minipage}
+\end{block}
+
+\end{column}
+
+\begin{column}{\sepwid}\end{column}
+
+% ---------------- column 2: how it works, CAD, build ----------------
+\begin{column}{\secondcolwid}
+
+\begin{block}{How it works}
+\centering
+\begin{tikzpicture}[
+	font=\footnotesize,
+	box/.style={draw=coolgray, line width=1.5pt, rounded corners=0.3cm, fill=cloud, align=center, inner sep=0.3cm},
+	esp/.style={draw=maTeal, line width=2.5pt, rounded corners=0.35cm, fill=maTeal!8, align=center, inner sep=0.35cm, text width=6.4cm},
+	sig/.style={-{Latex[length=0.5cm, width=0.4cm]}, line width=2pt, draw=coolgray}
+]
+	\node[esp] (esp) at (0,0) {{\small\textbf{ESP32 DevKit V1}}\\[0.3em] own Wi-Fi access point\\ web server (port 80)\\ software clock, daily check\\ button logic};
+	\node[box, text width=5.4cm, anchor=east] (phone) at (-6.15,0) {{\small\textbf{Mobile phone}}\\[0.2em] joins \texttt{MedicineAlarm}\\ opens \texttt{192.168.4.1}};
+	\draw[{Latex[length=0.5cm, width=0.4cm]}-{Latex[length=0.5cm, width=0.4cm]}, line width=2.5pt, draw=maTeal] (phone.east) -- node[above=0.15cm, text=maTeal, font=\footnotesize\bfseries]{Wi-Fi} node[below=0.15cm]{HTTP} (esp.west);
+	\node[box, text width=5.6cm, anchor=west] (buzz) at (6.15,2.45) {\textbf{Active buzzer}\\ beeps 400\,ms on / off};
+	\node[box, text width=5.6cm, anchor=west] (stop) at (6.15,0) {\textbf{Stop button}\\ silences the alarm};
+	\node[box, text width=5.6cm, anchor=west, draw=maRed, fill=maRed!6] (emer) at (6.15,-2.45) {\textbf{\color{maRed}Emergency button}\\ sets the alert flag};
+	\draw[sig] (esp.east |- buzz.west) -- node[above=0.1cm]{GPIO 25} (buzz.west);
+	\draw[sig] (stop.west) -- node[above=0.1cm]{GPIO 26} (esp.east |- stop.west);
+	\draw[sig, draw=maRed] (emer.west) -- node[above=0.1cm]{GPIO 27} (esp.east |- emer.west);
+	\node[box, anchor=north, inner sep=0.2cm] (usb) at ($(esp.south)+(0,-1.0)$) {\textbf{USB 5\,V} power};
+	\draw[sig] (usb.north) -- (esp.south);
+\end{tikzpicture}\\[0.4em]
+\raggedright
+At the reminder time the ESP32 beeps the buzzer \textbf{until it is stopped} on the box or the phone, once per day. The emergency button sets a flag on the status page --- \emph{v1 sends no SMS or call.}
+\end{block}
+
+\begin{block}{CAD: enclosure in SOLIDWORKS}
+\begin{minipage}[c]{0.4\linewidth}\centering
+\includegraphics[width=\linewidth]{medalarm-enclosure-assembly.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.57\linewidth}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X r@{}}
+\toprule
+\textbf{Part} & \textbf{Size, mm} \\
+\midrule
+Box, open top & $100\x100\x103$ \\
+Inner plate & $97\x97\x3$ \\
+Lid, flat & $100\x100\x3$ \\
+Assembly, lid open & $100\x200\x106$ \\
+\bottomrule
+\end{tabularx}\\[0.4em]
+{\footnotesize Shown with the lid swung open. Native SOLIDWORKS, STEP and STL files are in \texttt{cad/}.}
+\end{minipage}
+\end{block}
+
+\begin{block}{Build: from slicing to the printed enclosure}
+\centering
+\tile{0.32\linewidth}{build-1-slicing-with-mentor.jpg}{1 Slicing with our mentor}\hfill
+\tile{0.32\linewidth}{build-2-bambu-studio-setup.jpg}{2 Bambu Studio set-up}\hfill
+\tile{0.32\linewidth}{build-3-send-print-job.jpg}{3 Job sent: 98.66\,g PLA}\\[0.5em]
+\tile{0.32\linewidth}{build-4-first-layer-brim.jpg}{4 First layer, 5\,mm brim}\hfill
+\tile{0.32\linewidth}{build-5-box-printing-a1-mini.jpg}{5 Box printing on the A1 mini}\hfill
+\tile{0.32\linewidth}{build-6-printed-box-and-lid.jpg}{6 Printed box and lid}
+\end{block}
+
+\end{column}
+
+\begin{column}{\sepwid}\end{column}
+
+% ---------------- column 3: specs, wiring, firmware ----------------
+\begin{column}{\thirdcolwid}
+
+\begin{block}{Key specifications}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Controller & ESP32 DevKit V1, Arduino IDE \\
+Interface & Phone browser, ESP32's own Wi-Fi \\
+On the box & No screen: 1 buzzer, 2 buttons \\
+Alarm & Active buzzer, 400\,ms on / off \\
+Schedule & One daily reminder (v1) \\
+Power & 5\,V USB \\
+Enclosure & $100\x100\x103$\,mm box + lid, PLA \\
+3D printing & Bambu Lab A1 mini~[5], 0.4\,mm nozzle, 0.28\,mm layers, 5\,mm brim \\
+Print & 98.66\,g PLA, 1\,h\,38\,min \\
+\bottomrule
+\end{tabularx}
+\end{block}
+
+\begin{block}{Wiring}
+\centering
+\begin{circuitikz}[x=1cm, y=1cm, line width=1.6pt, font=\footnotesize]
+	\ctikzset{bipoles/length=2.2cm}
+	% ESP32 module
+	\draw[draw=maTeal, line width=2.5pt, fill=maTeal!8, rounded corners=0.25cm] (0,0) rectangle (6.2,7.6);
+	\node[align=center, font=\small\bfseries] at (1.75,4.0) {ESP32\\ DevKit\\ V1};
+	\node[anchor=east] at (6.05,6.6) {GPIO25};
+	\node[anchor=east] at (6.05,4.6) {GPIO26};
+	\node[anchor=east] at (6.05,2.6) {GPIO27};
+	\node[anchor=east] at (6.05,0.8) {GND};
+	\node[anchor=north east, font=\tiny, text=coolgray] at (6.05,4.25) {pull-up};
+	\node[anchor=north east, font=\tiny, text=coolgray] at (6.05,2.25) {pull-up};
+	% USB power in
+	\draw[-{Latex[length=0.45cm, width=0.35cm]}] (-2.6,1.6) -- (0,1.6);
+	\node[above, inner sep=0.12cm] at (-1.35,1.6) {USB 5\,V};
+	% buzzer: + to GPIO25, - to GND rail
+	\draw (6.2,6.6) -- (9.8,6.6);
+	\pic at (11.0,6.6) {buzzer symbol};
+	\draw (12.2,6.6) -- (17.0,6.6);
+	\node[font=\small\bfseries] at (10.15,7.25) {+};
+	\node[font=\small\bfseries] at (11.85,7.25) {$-$};
+	\node[anchor=west] at (12.3,7.25) {Active buzzer};
+	% push buttons to the GND rail
+	\draw (6.2,4.6) to[nopb, l=Stop button] (17.0,4.6);
+	\draw[draw=maRed] (6.2,2.6) to[nopb, l={\color{maRed}Emergency button}] (17.0,2.6);
+	% common GND return
+	\draw (17.0,6.6) -- (17.0,0.8) -- (6.2,0.8);
+	\node[circ] at (17.0,4.6) {};
+	\node[circ] at (17.0,2.6) {};
+	\node[above] at (11.6,0.8) {common GND};
+\end{circuitikz}\\[0.3em]
+\raggedright
+Buttons are \textbf{active-low} with the ESP32's internal pull-ups, so no resistors are needed. A GPIO's default drive is about \textbf{20\,mA}~[2]: use an NPN transistor for a buzzer that draws more.
+\end{block}
+
+\begin{block}{Firmware logic (v1, implemented)}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.43\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Event} & \textbf{Device response} \\
+\midrule
+Clock = reminder time & \emphg{Buzzer beeps} until stopped \\
+Stop button or phone & Buzzer off, not again that day \\
+\textcolor{maRed}{Emergency button} & \textcolor{maRed}{\textbf{Alert flag}} on status page \\
+\emph{Clear emergency} & Flag cleared \\
+Invalid time sent & Rejected, reminder kept \\
+After a power cut & No alarm until clock is set \\
+\bottomrule
+\end{tabularx}\\[0.3em]
+{\footnotesize Source: \texttt{firmware/medicine\_alarm/medicine\_alarm.ino}}
+\end{block}
+
+\end{column}
+
+\begin{column}{\sepwid}\end{column}
+
+% ---------------- column 4: status, testing, design choice, next steps, references ----------------
+\begin{column}{\lastcolwid}
+
+\begin{alertblock}{Status}
+\done\ \textbf{Concept, parts and pin map} --- done\\
+\done\ \textbf{Firmware v1} --- written\\
+\done\ \textbf{Enclosure} --- printed on the A1 mini\\
+\done\ \textbf{Wiring and soldering} --- done\\
+\pending\ \textbf{Testing on the hardware} --- in progress\\[0.3em]
+\textbf{Results:} \emph{no measured results are claimed yet.}
+\end{alertblock}
+
+\begin{block}{Testing plan}
+\renewcommand{\arraystretch}{1.1}
+{\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.27\linewidth}@{}}
+\toprule
+\textbf{Test} & \textbf{Method} & \textbf{Report} \\
+\midrule
+Reminder accuracy & 2 min ahead vs phone, $\x10$ & mean, max error (s) \\
+Clock drift & Run 24\,h, compare with phone & s/day \\
+Stop button & Box and phone, during alarm & pass / fail \\
+Emergency flag & Press, check status, clear & pass / fail \\
+Wi-Fi range & Indoors, one wall & max distance, m \\
+Buzzer loudness & Sound meter at 1\,m & dB \\
+Power loss & Unplug and replug & recovers once set \\
+Enclosure fit & Assemble with lid & USB reachable \\
+\bottomrule
+\end{tabularx}}\\[0.2em]
+{\footnotesize Raw results: \texttt{data/test-log-template.csv}}
+\end{block}
+
+\begin{block}{Design choice: Wi-Fi only vs GSM}
+\renewcommand{\arraystretch}{1.1}
+{\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}@{}}
+\toprule
+\textbf{Feature} & \textbf{ESP32 only\,\done} & \textbf{ESP32 + SIM800L} \\
+\midrule
+Set alarm from phone & Yes, Wi-Fi & Yes \\
+Stop buzzer from phone & Yes, Wi-Fi & Yes, extra code \\
+Works without internet & Yes, own AP & Yes, mobile network \\
+SMS / call alerts & No & Yes, SIM + network \\
+Cost and complexity & Lowest, one board & SIM, 2\,A supply \\
+\bottomrule
+\end{tabularx}}
+\end{block}
+
+\begin{block}{Limitations and next steps}
+\begin{itemize}
+\item \textbf{One daily reminder} $\rightarrow$ several schedules.
+\item \textbf{Clock lost on a power cut} $\rightarrow$ battery-backed DS3231 RTC, $\pm2$\,ppm at 0--40\,\textdegree C~[3].
+\item \textbf{Alert stays on the box} $\rightarrow$ SIM800L GSM for SMS / calls (2\,A bursts~[4]).
+\end{itemize}
+{\footnotesize\emph{A reminder aid, not a medical device.}}
+\end{block}
+
+\begin{block}{References}
+\scriptsize\raggedright
+[1] E.~Sabat\'e (ed.). \emph{Adherence to Long-Term Therapies: Evidence for Action}. World Health Organization, 2003.\par
+[2] Espressif Systems. \emph{ESP32 Series Datasheet}, GPIO drive strength.\par
+[3] Analog Devices. \emph{DS3231 Extremely Accurate I\textsuperscript{2}C RTC}, datasheet.\par
+[4] SIMCom. \emph{SIM800L Hardware Design}, power supply.\par
+[5] Bambu Lab. \emph{A1 mini Technical Specifications}.\par
+\vspace{0.3em}
+{\tiny Layout: stanford\_beamer\_poster template, S.~Cheong (MIT); not affiliated with Stanford University.}
+\end{block}
+
+\end{column}
+
+\begin{column}{\sepwid}\end{column}
+
+\end{columns}
+\end{frame}
+\end{document}

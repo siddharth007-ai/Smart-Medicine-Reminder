@@ -13,3 +13,15 @@ firmware/**/build/
 # CAD and slicer backups
 *.bak
 *.SLDPRT.bak
+
+# LaTeX build output (poster/latex)
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+poster/latex/*.pdf

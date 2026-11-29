@@ -9,7 +9,13 @@ Pages: [Home](https://siddharth007-ai.github.io/Smart-Medicine-Reminder/) · [De
 
 A small box that beeps when a dose is due and has an emergency button on the side. There is no display on the device. The ESP32 runs its own Wi-Fi hotspot, and the medicine name and daily reminder time are set from any phone browser at `192.168.4.1`. The enclosure was modelled in SOLIDWORKS and printed in PLA on a Bambu Lab A1 mini.
 
-![Preview](media/og-image.jpg)
+## ▶ Project working demo
+
+[![Project working demo: set the reminder on the phone, the buzzer goes off at the set time, stopped at the box — click to watch](media/posters/medalarm-working-demo-play.jpg)](https://siddharth007-ai.github.io/Smart-Medicine-Reminder/#demo)
+
+**[Watch the demo on the website](https://siddharth007-ai.github.io/Smart-Medicine-Reminder/#demo)** (34 s, turn the sound on) · [open the MP4](media/videos/medalarm-working-demo.mp4)
+
+A reminder is saved from the phone at `192.168.4.1`, the buzzer goes off at the set time (0:19), and it is stopped at the box (0:30).
 
 ## Where the project stands
 
@@ -17,6 +23,12 @@ A small box that beeps when a dose is due and has an emergency button on the sid
 - ✅ Enclosure modelled in SOLIDWORKS and printed on the A1 mini (98.66 g PLA, 1 h 38 m)
 - ✅ Wiring and soldering inside the enclosure
 - 🔄 Firmware and phone testing in progress, so no results are claimed yet
+
+## Poster
+
+[![Project poster](poster/MedAlarm_Poster_preview.png)](poster/MedAlarm_Poster.pdf)
+
+**[Download the poster (PDF, 36 × 24 in)](poster/MedAlarm_Poster.pdf)** · LaTeX source and details in [`poster/`](poster)
 
 ## Quick start
 
@@ -43,7 +55,8 @@ A small box that beeps when a dose is due and has an emergency button on the sid
 | `cad/` | SOLIDWORKS parts and assembly, STEP, STL |
 | `docs/` | Overview, parts list, wiring, 3D printing, test plan |
 | `data/` | Blank test log |
-| `media/` | Photos, project video, preview image |
+| `media/` | Photos, project video, working demo video, preview image |
+| `poster/` | Project poster: PDF, preview, LaTeX source, photo tiles |
 | `assets/` | Website styles, scripts, three.js (MIT licence) for the 3D viewer |
 | `*.html` | The website's six pages: Home, Design, Build, Code, Testing, Team |
 

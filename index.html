@@ -24,6 +24,7 @@
   </script>
   <link rel="stylesheet" href="./assets/css/site.css">
   <script defer src="./assets/js/site.js"></script>
+  <script defer src="./assets/js/demo.js"></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -55,7 +56,8 @@
         <h1>Smart Medicine <em>Reminder</em></h1>
         <p class="lead">A screen-free box that beeps when a dose is due and has an emergency button. You set it up from your own phone, which connects straight to the box's built-in Wi-Fi.</p>
         <div class="cta-row">
-          <a class="btn btn-solid" href="design.html">Explore the design</a>
+          <a class="btn btn-solid" href="#demo" data-demo-play><span aria-hidden="true">▶</span> Watch the working demo</a>
+          <a class="btn" href="design.html">Explore the design</a>
           <a class="btn" href="build.html">See how we built it</a>
           <a class="btn" href="code.html#try">Try the simulator</a>
         </div>
@@ -64,9 +66,23 @@
     </section>
 
     <section class="bento" aria-label="Project overview">
-      <figure class="tile-b tile-video span-2 rows-2" style="margin:0">
-        <span class="tag">Project video · 21 s</span>
-        <video src="media/videos/medalarm-project-video.mp4" poster="media/posters/medalarm-project-video.jpg" controls muted playsinline preload="metadata" aria-label="Project video: slicing the enclosure in Bambu Studio with our mentor, printing it on the Bambu Lab A1 mini, and the finished box with its lid"></video>
+      <figure class="tile-b tile-demo span-2 rows-2" id="demo" style="margin:0">
+        <div class="demo-media">
+          <span class="tag"><span class="live-dot" aria-hidden="true"></span>Project working demo · 34 s</span>
+          <video id="demo-video" src="media/videos/medalarm-working-demo.mp4" poster="media/posters/medalarm-working-demo.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Project working demo: a reminder is saved from the phone, the buzzer goes off at the set time and is stopped at the box"></video>
+          <button type="button" class="demo-sound" id="demo-sound" aria-pressed="false">🔇 Tap for sound</button>
+        </div>
+        <figcaption class="demo-side">
+          <p class="eyebrow">Project working demo</p>
+          <h2>See it work</h2>
+          <p>A reminder is saved from the phone, the buzzer goes off at the set time, and it is stopped at the box. Turn the sound on to hear the beeping.</p>
+          <ol class="demo-steps" aria-label="Jump to a moment in the demo">
+            <li><button type="button" class="demo-chapter" data-seek="0"><b>0:00</b> Set the reminder on the phone</button></li>
+            <li><button type="button" class="demo-chapter" data-seek="18.5"><b>0:19</b> Buzzer goes off at the set time</button></li>
+            <li><button type="button" class="demo-chapter" data-seek="29.5"><b>0:30</b> Stopped at the box</button></li>
+          </ol>
+          <a class="go demo-go" href="build.html#media">Build video on the Build page</a>
+        </figcaption>
       </figure>
 
       <aside class="tile-b rx-label span-2 rows-2" aria-label="Project card">
@@ -176,6 +192,17 @@
         <p>Not a medical device, and version 1 doesn't call or text anyone.</p>
         <span class="go">Safety notes</span>
         <a class="stretch" href="testing.html#safety" aria-label="Safety notes"></a>
+      </article>
+
+      <article class="tile-b tile-poster link span-4" id="poster">
+        <img src="poster/MedAlarm_Poster_preview.png" alt="Project poster: problem, idea, block diagram, phone page, enclosure CAD, build photos, wiring, firmware logic, status and testing plan" loading="lazy">
+        <div class="tile-text">
+          <p class="eyebrow">Project poster · 36 × 24 in</p>
+          <h3>The whole project on one page</h3>
+          <p>Problem, how it works, the enclosure, wiring, firmware logic, status and testing plan — ready to print.</p>
+          <span class="go">Open the poster (PDF)</span>
+        </div>
+        <a class="stretch" href="poster/MedAlarm_Poster.pdf" aria-label="Open the project poster (PDF)"></a>
       </article>
     </section>
   </main>
